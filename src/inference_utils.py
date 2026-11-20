@@ -78,11 +78,17 @@ def load_retriever(model_path, pooling="last_token", random_init=False):
             model_class = qwen3emb.qwen3_class(model_class)
         print(f"Using model class: {model_class}, retriever_model_id: {retriever_model_id}")
         pretrained_dict = pretrained_dict["model"]
+        lora = None
+        if getattr(opt, "use_lora", False):  # plain model + peft-free LoRA linears (no peft at retrieval)
+            pretrained_dict, lora = split_lora_state_dict(pretrained_dict, opt)
+            opt.use_lora = False
 
         model = model_class(opt, None, None)
         print(f"Using model = {model_class}", flush=True)
         # strict, except that frozen-doc-encoder checkpoints omit the frozen copy (rebuilt from the base model)
         inbatch.load_model_state(model, pretrained_dict)
+        if lora:
+            apply_lora_modules(model, lora, opt)
         model.eval()
         print('Finished loading model')
         if opt.training_mode == 'standard_org_q':
@@ -116,6 +122,46 @@ def load_retriever(model_path, pooling="last_token", random_init=False):
 
     return retriever, tokenizer, retriever_model_id
 
+
+
+class _LoRALinear(torch.nn.Module):
+    """peft-free LoRA linear for inference: base(x) + B(A(x)) * lora_alpha / lora_r, delta kept unmerged (merging it into
+    bf16 base weights rounds most of it away)."""
+
+    def __init__(self, base, a, b, scale):
+        super().__init__()
+        self.base = base
+        self.lora_A = torch.nn.Linear(a.shape[1], a.shape[0], bias=False)
+        self.lora_B = torch.nn.Linear(b.shape[1], b.shape[0], bias=False)
+        with torch.no_grad():
+            self.lora_A.weight.copy_(a)
+            self.lora_B.weight.copy_(b)
+        self.scale = scale
+
+    def forward(self, x):
+        return self.base(x) + self.lora_B(self.lora_A(x)) * self.scale
+
+
+def split_lora_state_dict(state, opt):
+    """A --use_lora checkpoint (peft, session N 2026-11-19) as (plain state dict, {module path: (A, B)}), so retrieval
+    needs no peft (the nli env has none): '<m>.base_model.model.<path>.base_layer.weight' -> '<m>.<path>.weight'."""
+    plain, lora = {}, {}
+    for k, v in state.items():
+        if ".lora_A.default.weight" in k:
+            pre = k.split(".lora_A.")[0]
+            lora[pre.replace(".base_model.model.", ".")] = (v, state[pre + ".lora_B.default.weight"])
+        elif ".lora_B." not in k:
+            plain[k.replace(".base_layer.", ".").replace(".base_model.model.", ".")] = v
+    return plain, lora
+
+
+def apply_lora_modules(model, lora, opt):
+    scale = opt.lora_alpha / opt.lora_r
+    for path, (a, b) in lora.items():
+        parent, name = path.rsplit(".", 1)
+        pm = model.get_submodule(parent)
+        setattr(pm, name, _LoRALinear(getattr(pm, name), a.float(), b.float(), scale))
+    print(f"[lora] {len(lora)} LoRA linears (scale {scale}) on the query encoder, unmerged", flush=True)
 
 
 def normalize_np(x, p=2, dim=1, eps=1e-12):
