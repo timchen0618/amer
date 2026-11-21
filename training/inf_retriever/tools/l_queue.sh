@@ -9,6 +9,8 @@
 #           (e.g. "5e-5"); an entry's env "N_LR=@<name>" is read from that file, which must exist first.
 # 2026-11-20: inf and Nemotron singles moved to 1 GPU (N_1GPU=1, per-GPU batch 100) after both 2-GPU inf LoRA singles
 # were cancelled by Torch's low-GPU-utilization policy at ~2.5 h (jobs 23790276, 23790704).
+# 2026-11-21: Qwen3 multi lr5e5 (2 GPUs) cancelled for low utilization at 2.3 h (job 23878480); rerun on 1 GPU, and the
+# Qwen3 io_proj multi moved to 1 GPU too.
 # Each entry: <suffix>|<flags>|<env for n_launch.sh>|<file that must exist first, or empty>|<inf|nemotron|qwen3>.
 # A run is launched once (marker: results/phaseC/clean_v3_n_qampari_<suffix>.driver.out). At most MAXGPU training
 # GPUs of N at once. Pause launching: touch results/phaseC/l_queue_pause. Detached:
@@ -35,13 +37,14 @@ QUEUE=(
   "qw3_S0qhn_single_10k_2step_1gpu_lora_lr5e5|$SGL|N_LR=5e-5 $QHN N_1GPU=1|$READY|qwen3"
   "qw3_S0qhn_10k_onelabel_lora_lr1e5|$LIN|N_LR=1e-5 $QHN|$READY|qwen3"
   "qw3_S0qhn_10k_onelabel_lora_lr5e5|$LIN|N_LR=5e-5 $QHN|$READY|qwen3"
+  "qw3_S0qhn_10k_onelabel_1gpu_lora_lr5e5|$LIN|N_LR=5e-5 $QHN N_1GPU=1|$READY|qwen3"
   # wave 2: + input / output layers at the wave-1 lr
   "S0_single_10k_2step_1gpu_causal_ioproj_out_lora|$SGL --force_causal --io_proj --io_proj_mode out|N_LR=@inf N_1GPU=1|results/phaseC/lora_lr_inf|inf"
   "S0_10k_onelabel_causal_ioproj_lora|$LIN --force_causal --io_proj|N_LR=@inf|results/phaseC/lora_lr_inf|inf"
   "nemo_S0nhn_single_10k_2step_1gpu_ioproj_out_lora|$SGL --io_proj --io_proj_mode out|N_LR=@nemo $NHN N_1GPU=1|results/phaseC/lora_lr_nemo|nemotron"
   "nemo_S0nhn_10k_onelabel_ioproj_lora|$LIN --io_proj|N_LR=@nemo $NHN|results/phaseC/lora_lr_nemo|nemotron"
   "qw3_S0qhn_single_10k_2step_1gpu_ioproj_out_lora|$SGL --io_proj --io_proj_mode out|N_LR=@qw3 $QHN N_1GPU=1|results/phaseC/lora_lr_qw3|qwen3"
-  "qw3_S0qhn_10k_onelabel_ioproj_lora|$LIN --io_proj|N_LR=@qw3 $QHN|results/phaseC/lora_lr_qw3|qwen3"
+  "qw3_S0qhn_10k_onelabel_1gpu_ioproj_lora|$LIN --io_proj|N_LR=@qw3 $QHN N_1GPU=1|results/phaseC/lora_lr_qw3|qwen3"
 )
 log() { echo "[$(date '+%F %T')] $*"; }
 while true; do
