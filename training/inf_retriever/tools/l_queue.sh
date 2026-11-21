@@ -10,7 +10,7 @@
 # 2026-11-20: inf and Nemotron singles moved to 1 GPU (N_1GPU=1, per-GPU batch 100) after both 2-GPU inf LoRA singles
 # were cancelled by Torch's low-GPU-utilization policy at ~2.5 h (jobs 23790276, 23790704).
 # 2026-11-21: Qwen3 multi lr5e5 (2 GPUs) cancelled for low utilization at 2.3 h (job 23878480); rerun on 1 GPU, and the
-# Qwen3 io_proj multi moved to 1 GPU too.
+# Qwen3 io_proj multi moved to 1 GPU too. Qwen3 multi lr1e5 (2 GPUs) then cancelled too at 7.5 h (job 23865645): rerun on 1 GPU.
 # Each entry: <suffix>|<flags>|<env for n_launch.sh>|<file that must exist first, or empty>|<inf|nemotron|qwen3>.
 # A run is launched once (marker: results/phaseC/clean_v3_n_qampari_<suffix>.driver.out). At most MAXGPU training
 # GPUs of N at once. Pause launching: touch results/phaseC/l_queue_pause. Detached:
@@ -37,6 +37,7 @@ QUEUE=(
   "qw3_S0qhn_single_10k_2step_1gpu_lora_lr5e5|$SGL|N_LR=5e-5 $QHN N_1GPU=1|$READY|qwen3"
   "qw3_S0qhn_10k_onelabel_lora_lr1e5|$LIN|N_LR=1e-5 $QHN|$READY|qwen3"
   "qw3_S0qhn_10k_onelabel_lora_lr5e5|$LIN|N_LR=5e-5 $QHN|$READY|qwen3"
+  "qw3_S0qhn_10k_onelabel_1gpu_lora_lr1e5|$LIN|N_LR=1e-5 $QHN N_1GPU=1|$READY|qwen3"
   "qw3_S0qhn_10k_onelabel_1gpu_lora_lr5e5|$LIN|N_LR=5e-5 $QHN N_1GPU=1|$READY|qwen3"
   # wave 2: + input / output layers at the wave-1 lr
   "S0_single_10k_2step_1gpu_causal_ioproj_out_lora|$SGL --force_causal --io_proj --io_proj_mode out|N_LR=@inf N_1GPU=1|results/phaseC/lora_lr_inf|inf"
