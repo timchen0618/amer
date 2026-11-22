@@ -11,7 +11,10 @@ writes <tag>/{dev,test}_perstep.json
 """
 import json, sys
 
-DATA = {"dev": "data/phaseA/qampari_cleanv2dev500.jsonl", "test": "data/amer_data/eval_data/qampari.jsonl"}
+# dev: the old 500-question clean-v2 dev, or the S0 split dev (2,459 questions; F / JF runs). The file whose length
+# matches the per-step file is used, and its questions are checked against it.
+DATA = {"dev": ["data/phaseA/qampari_cleanv2dev500.jsonl", "data/phaseA/qampari_clean_v3_dev_s0.jsonl"],
+        "test": ["data/amer_data/eval_data/qampari.jsonl"]}
 TOPK = 100
 
 
@@ -32,18 +35,22 @@ def score(ids_per_q, golds):
 
 
 def main():
-    golds = {s: [gold_clusters(json.loads(l)) for l in open(p)] for s, p in DATA.items()}
+    insts = {p: [json.loads(l) for l in open(p)] for ps in DATA.values() for p in ps}
     for d in sys.argv[1:]:
         for split in ("dev", "test"):
             try:
                 rows = [json.loads(l) for l in open(f"{d}/{split}_steps.jsonl")]
             except OSError:
                 continue
-            assert len(rows) == len(golds[split])
+            match = [p for p in DATA[split] if len(insts[p]) == len(rows)]
+            assert len(match) == 1, (d, split, len(rows))
+            qs = [i.get("question_text") or i.get("question") for i in insts[match[0]]]
+            assert all(r["question"] == q for r, q in zip(rows, qs)), (d, split, "question order differs")
+            gold = [gold_clusters(i) for i in insts[match[0]]]
             k = len(rows[0]["lists"])
             res = []
             for j in range(k):
-                m, r = score([row["lists"][j]["ids"] for row in rows], golds[split])
+                m, r = score([row["lists"][j]["ids"] for row in rows], gold)
                 res.append({"embedding": j + 1, "mrecall@100": round(m, 2), "recall@100": round(r, 2)})
             try:  # embedding 1 alone must equal RRF k = 1
                 ka = {(x["agg"], x["k"]): x["mrecall@100"] for x in json.load(open(f"{d}/{split}_kagg.json"))["results"]}
