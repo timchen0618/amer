@@ -1,0 +1,108 @@
+# JF: joint document-encoder runs on F's recipe (interim, 2026-11-23)
+
+Status: wave 1 almost finished (joint multi's selected steps still being scored), wave 2 training. Earlier joint runs
+(old recipe) are recorded in `reports/joint_doc_encoder_runs_2026-11-20.md`. Code: main `0249530` (`training/inf_retriever/tools/jf/`).
+
+## Setup
+
+All runs use F's S0 recipe, with gradient clipping added.
+- **Data:** `data/training/clean_v3_hn_s0`.
+- **Dev:** `data/phaseA/qampari_clean_v3_dev_s0.jsonl`, 2,459 questions. This is not the 500-question dev of the old joint runs, so dev scores are not comparable with theirs.
+- **Test:** `data/amer_data/eval_data/qampari.jsonl`, 531 questions, the same test set as every F and old joint run.
+- **Training:**
+  - 10k steps, warmup 400, linear 0 → 1 sampling ramp, LR 1e-5, temperature 0.05, 2×H200 FSDP;
+  - `--negative_hard_ratio 0.5`, `--force_causal`;
+  - `--one_label_step`: a second update per step on the same questions, as in AMER's frozen-documents mode;
+  - `--max_grad_norm 5.0`, which clips each of the two updates.
+- **Joint vs frozen:** joint = trainable document encoder; frozen = `--freeze_doc_encoder`.
+- **Selection:** the step with the lowest in-training dev loss (`eval_loss_sr1`, Hungarian loss at sampling rate 1).
+  - Full-corpus evaluation covers the 2 lowest-loss steps, the final step, and step 5000 as a sanity check.
+  - Every other checkpoint is deleted during training.
+- **Metric:** MRecall@100. Multi-query runs use RRF over the k = 5 query embeddings.
+- **Noise:** one paired standard error on test ≈ 2 points.
+
+## Clipping check (all training logs pass `jf_clipcheck.py`)
+
+| Run | Mean pre-clip norm | Max pre-clip norm | Optimizer steps clipped | Max post-clip norm |
+|---|---|---|---|---|
+| F single + clip | 2.08 | 15.1 | 2.9% | 5.0000 |
+| F multi + clip | 2.03 | 31.0 | 2.2% | 5.0000 |
+| Joint single + clip | 1.47 | 22.5 | 3.2% | 5.0000 |
+| Joint multi + clip | 2.41 | 152.2 | 5.9% | 5.0000 |
+| Joint multi + io_proj | 3.12 | 1886.0 | 11.0% | 5.0000 |
+| Joint multi + hungarian_seq (at step 8650) | 2.81 | 97.5 | 13.2% | 5.0000 |
+
+Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped updates per step.
+
+## Headline: test at the step with the lowest dev loss
+
+| Run | Doc encoder | Step | Dev | Test | Reference (test) |
+|---|---|---|---|---|---|
+| F single + clip | frozen | 5000 | 46.24 | 34.84 | F single, no clip, same step: 35.03 |
+| F multi + clip | frozen | 9000 | 49.08 | 32.77 | F multi, no clip, same step: 32.77 |
+| **Joint single + clip** | trained | 1000 | 69.62 | **47.27** | old joint single (best): 53.30 |
+| Joint multi + clip | trained | 7000 | pending | pending | old joint multi (best): 49.53 |
+
+## All scores we have (dev / test; "·" = not evaluated, checkpoint deleted)
+
+| Run | 1000 | 2000 | 3000 | 4000 | 5000 | 6000 | 7000 | 8000 | 9000 | 10000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| F single, no clip | 36.84 / · | 40.50 / · | 41.52 / · | 44.33 / · | 45.79 / 35.03 | 48.11 / · | 48.64 / · | 50.06 / · | 50.55 / 35.03 | 51.16 / 35.22 |
+| F single + clip | · | · | · | · | 46.24 / 34.84 | · | · | 50.43 / 35.40 | · | 51.44 / 35.22 |
+| F multi, no clip | 32.94 / · | 37.66 / · | 40.87 / · | 44.04 / · | 45.99 / · | 47.17 / · | 49.13 / · | 49.74 / 33.90 | 49.78 / 32.77 | 49.74 / 32.58 |
+| F multi + clip | · | · | · | · | 45.63 / 34.27 | · | · | · | 49.08 / 32.77 | 49.33 / 31.64 |
+| Joint single + clip | 69.62 / 47.27 | 72.06 / 45.39 | · | · | 72.22 / 43.50 | · | · | · | · | 72.18 / 42.37 |
+| Joint multi + clip | · | · | · | · | 69.22 / 38.42 | · | pending | pending | · | pending |
+
+Why the remaining cells are empty:
+- **Unclipped F runs:** F's queue scored dev at every step but test only at its selected steps. Only steps 10000 (single) and 8000/9000 (multi) are still on disk, and all of those already have test scores.
+- **Clipped runs:** the JF driver keeps only the steps that get a full evaluation. Filling other steps would mean retraining.
+
+## Dev-loss ranking (in-training eval, lower is better; lowest first)
+
+| Run | Lowest loss → highest |
+|---|---|
+| F single + clip | 5000 0.632, 8000 0.633, 6000 0.636, 9000 0.636, 10000 0.637, …, 1000 0.682 (flat after 4000) |
+| F multi + clip | 9000 2.164, 10000 2.165, 8000 2.183, 7000 2.212, …, 1000 2.621 (still falling) |
+| Joint single + clip | 1000 0.043, 2000 0.048, 4000 0.058, 3000 0.059, …, 10000 0.083 (rises after ~1250) |
+| Joint multi + clip | 7000 0.927, 8000 1.033, 6000 1.059, 5000 1.104, …, 10000 1.193 |
+| Joint multi + io_proj | 6000 0.965, 7000 0.973, 5000 1.002, 8000 1.059, …, 10000 1.171 |
+
+## Each query embedding alone (test MRecall@100; embedding 1 … 5)
+
+| Run, step | Emb 1 | Emb 2 | Emb 3 | Emb 4 | Emb 5 | RRF k=5 |
+|---|---|---|---|---|---|---|
+| F multi, no clip, 8000 | 35.59 | 13.56 | 21.28 | 15.25 | 19.77 | 33.90 |
+| F multi, no clip, 9000 | 34.65 | 10.92 | 19.21 | 14.12 | 18.08 | 32.77 |
+| F multi, no clip, 10000 | 34.46 | 9.60 | 17.14 | 13.56 | 15.82 | 32.58 |
+| F multi + clip, 5000 | 34.27 | 22.41 | 24.86 | 25.24 | 25.99 | 34.27 |
+| F multi + clip, 9000 | 33.52 | 10.92 | 15.82 | 17.14 | 17.70 | 32.77 |
+| F multi + clip, 10000 | 33.71 | 8.66 | 14.31 | 14.69 | 14.88 | 31.64 |
+| Joint multi + clip, 5000 | 39.17 | 11.30 | 10.73 | 6.21 | 6.21 | 38.42 |
+
+For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.17, 38.42 on test. Adding embeddings never helps.
+
+## Findings so far
+
+1. **Clipping changes nothing for the frozen runs.** Every clipped frozen score is within 1 point of the unclipped F run at the same step. The multi−single test gap stays at about 2 points.
+2. **A trainable document encoder helps on test.**
+   - Single: 47.27 vs 34.84 (+12.4) at each run's selected step.
+   - Step 5000: +8.7 for single and +4.2 for multi.
+3. **Joint single is best early and declines afterwards.** Test falls from 47.27 at step 1000 to 42.37 at step 10000, while dev stays flat at about 72.
+   - Dev loss tracks this decline; dev recall does not.
+   - Joint single is still 6 points below the old joint single (53.30). That run used bidirectional attention, no clipping, a shorter schedule and a different split.
+4. **The extra multi-query embeddings are weak, and weaker with a joint document encoder.**
+   - In every multi run, embedding 1 alone matches or beats RRF over all five.
+   - Frozen: embeddings 2–5 score 22–26 at step 5000 and fall to 9–18 by step 9000–10000.
+   - Joint multi: embeddings 2–5 are already at 6–11 by step 5000.
+   - So the multi-query model behaves like a single-query model and trails joint single by 5 points at step 5000.
+5. **Joint dev scores are about 25 points above test (frozen: about 11–17).** The trainable document encoder helps dev questions, which come from the training distribution, far more than the test set. Dev is a poor guide for joint runs; dev loss is a better one.
+
+## Pending
+
+- **Joint multi:** steps 7000 (selected), 8000 and 10000.
+- **Wave 2** (each adds one change to joint multi):
+  - `+io_proj`: trained; step 6000 selected; being embedded.
+  - `+hungarian_seq`: training.
+  - `+docstop@5000` (`--doc_grad_until 5000`) and `+one_label_shuffled`: start after wave 1 finishes.
+- **Wave 3** (seeds 1 and 2 of the joint pair) waits for the user's confirmation. Wave 4 (bidirectional) is optional.
