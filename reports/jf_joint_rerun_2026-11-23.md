@@ -41,7 +41,7 @@ Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped u
 | F single + clip | frozen | 5000 | 46.24 | 34.84 | F single, no clip, same step: 35.03 |
 | F multi + clip | frozen | 9000 | 49.08 | 32.77 | F multi, no clip, same step: 32.77 |
 | **Joint single + clip** | trained | 1000 | 69.62 | **47.27** | old joint single (best): 53.30 |
-| Joint multi + clip | trained | 7000 | pending | pending | old joint multi (best): 49.53 |
+| Joint multi + clip | trained | 7000 | 61.16 | 29.76 | old joint multi (best): 49.53 |
 
 ## All scores we have (dev / test; "·" = not evaluated, checkpoint deleted)
 
@@ -52,7 +52,7 @@ Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped u
 | F multi, no clip | 32.94 / · | 37.66 / · | 40.87 / · | 44.04 / · | 45.99 / · | 47.17 / · | 49.13 / · | 49.74 / 33.90 | 49.78 / 32.77 | 49.74 / 32.58 |
 | F multi + clip | · | · | · | · | 45.63 / 34.27 | · | · | · | 49.08 / 32.77 | 49.33 / 31.64 |
 | Joint single + clip | 69.62 / 47.27 | 72.06 / 45.39 | · | · | 72.22 / 43.50 | · | · | · | · | 72.18 / 42.37 |
-| Joint multi + clip | · | · | · | · | 69.22 / 38.42 | · | pending | pending | · | pending |
+| Joint multi + clip | · | · | · | · | 69.22 / 38.42 | · | 61.16 / 29.76 | pending | · | pending |
 
 Why the remaining cells are empty:
 - **Unclipped F runs:** F's queue scored dev at every step but test only at its selected steps. Only steps 10000 (single) and 8000/9000 (multi) are still on disk, and all of those already have test scores.
@@ -79,6 +79,7 @@ Why the remaining cells are empty:
 | F multi + clip, 9000 | 33.52 | 10.92 | 15.82 | 17.14 | 17.70 | 32.77 |
 | F multi + clip, 10000 | 33.71 | 8.66 | 14.31 | 14.69 | 14.88 | 31.64 |
 | Joint multi + clip, 5000 | 39.17 | 11.30 | 10.73 | 6.21 | 6.21 | 38.42 |
+| Joint multi + clip, 7000 | 28.63 | 0.38 | 0.56 | 1.13 | 0.94 | 29.76 |
 
 For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.17, 38.42 on test. Adding embeddings never helps.
 
@@ -98,9 +99,16 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
    - So the multi-query model behaves like a single-query model and trails joint single by 5 points at step 5000.
 5. **Joint dev scores are about 25 points above test (frozen: about 11–17).** The trainable document encoder helps dev questions, which come from the training distribution, far more than the test set. Dev is a poor guide for joint runs; dev loss is a better one.
 
+6. **Joint multi collapses between steps 5000 and 7000, but dev loss keeps improving.**
+   - Test falls from 38.42 to 29.76 and dev from 69.22 to 61.16.
+   - Embeddings 2–5 drop to about 1% on test, and embedding 1 falls from 39.17 to 28.63.
+   - Dev loss falls over the same steps, from 1.104 to 0.927.
+   - The likely reason is that dev loss is scored only against each batch's own candidate passages (golds and sampled negatives), so it cannot see the full corpus degrading as the document encoder changes. This is the late collapse of the old joint runs.
+   - Consequence: the dev-loss rule picks a collapsed checkpoint for joint multi.
+
 ## Pending
 
-- **Joint multi:** steps 7000 (selected), 8000 and 10000.
+- **Joint multi:** steps 8000 and 10000.
 - **Wave 2** (each adds one change to joint multi):
   - `+io_proj`: trained; step 6000 selected; being embedded.
   - `+hungarian_seq`: training.
