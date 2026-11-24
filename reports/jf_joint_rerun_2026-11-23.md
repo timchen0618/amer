@@ -113,7 +113,7 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
    - Consequence: the dev-loss rule picks a collapsed checkpoint for joint multi.
 
 7. **`+hungarian_seq` does not rescue the extra embeddings (interim, step 4000 only).** Its dev loss bottoms out earlier (step 4000) and its selected checkpoint scores 33.71 on test, below joint multi at step 5000 (38.42). Embedding 1 alone gives 38.98; embeddings 2–5 already score 0–4, so RRF over them hurts by about 5 points.
-8. **`+io_proj` does not help either (interim, step 6000).** Test 31.26, below joint multi at step 5000 (38.42) and similar to its own collapsed step 7000 (29.76). The extra embeddings have already collapsed (0–2 on test).
+8. **`+io_proj` does not help either (interim, step 6000).** Test 31.26, below joint multi at step 5000 (38.42) and close to plain joint multi at its collapsed step 7000 (29.76). The extra embeddings have already collapsed (0–2 on test).
 
 ## Pending
 
