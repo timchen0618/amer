@@ -53,6 +53,8 @@ Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped u
 | F multi + clip | · | · | · | · | 45.63 / 34.27 | · | · | · | 49.08 / 32.77 | 49.33 / 31.64 |
 | Joint single + clip | 69.62 / 47.27 | 72.06 / 45.39 | · | · | 72.22 / 43.50 | · | · | · | · | 72.18 / 42.37 |
 | Joint multi + clip | · | · | · | · | 69.22 / 38.42 | · | 61.16 / 29.76 | 58.40 / 26.74 | · | pending |
+| Joint multi + hungarian_seq | · | · | · | 66.57 / 33.71 | pending | · | · | · | · | pending |
+| Joint multi + io_proj | · | · | · | · | · | pending | pending | · | · | pending |
 
 Why the remaining cells are empty:
 - **Unclipped F runs:** F's queue scored dev at every step but test only at its selected steps. Only steps 10000 (single) and 8000/9000 (multi) are still on disk, and all of those already have test scores.
@@ -67,6 +69,7 @@ Why the remaining cells are empty:
 | Joint single + clip | 1000 0.043, 2000 0.048, 4000 0.058, 3000 0.059, …, 10000 0.083 (rises after ~1250) |
 | Joint multi + clip | 7000 0.927, 8000 1.033, 6000 1.059, 5000 1.104, …, 10000 1.193 |
 | Joint multi + io_proj | 6000 0.965, 7000 0.973, 5000 1.002, 8000 1.059, …, 10000 1.171 |
+| Joint multi + hungarian_seq | 4000 1.216, 5000 1.220, 7000 1.249, 3000 1.259, …, 9000 1.412, 10000 1.542, 1000 1.585 |
 
 ## Each query embedding alone (test MRecall@100; embedding 1 … 5)
 
@@ -80,6 +83,8 @@ Why the remaining cells are empty:
 | F multi + clip, 10000 | 33.71 | 8.66 | 14.31 | 14.69 | 14.88 | 31.64 |
 | Joint multi + clip, 5000 | 39.17 | 11.30 | 10.73 | 6.21 | 6.21 | 38.42 |
 | Joint multi + clip, 7000 | 28.63 | 0.38 | 0.56 | 1.13 | 0.94 | 29.76 |
+| Joint multi + clip, 8000 | 30.51 | 0.56 | 0.75 | 0.75 | 0.00 | 26.74 |
+| Joint multi + hungarian_seq, 4000 | 38.98 | 0.75 | 0.00 | 0.94 | 3.77 | 33.71 |
 
 For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.17, 38.42 on test. Adding embeddings never helps.
 
@@ -106,11 +111,13 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
    - The likely reason is that dev loss is scored only against each batch's own candidate passages (golds and sampled negatives), so it cannot see the full corpus degrading as the document encoder changes. This is the late collapse of the old joint runs.
    - Consequence: the dev-loss rule picks a collapsed checkpoint for joint multi.
 
+7. **`+hungarian_seq` does not rescue the extra embeddings (interim, step 4000 only).** Its dev loss bottoms out earlier (step 4000) and its selected checkpoint scores 33.71 on test, below joint multi at step 5000 (38.42). Embedding 1 alone gives 38.98; embeddings 2–5 already score 0–4, so RRF over them hurts by about 5 points.
+
 ## Pending
 
 - **Joint multi:** step 10000.
 - **Wave 2** (each adds one change to joint multi):
   - `+io_proj`: trained; step 6000 selected; being embedded.
-  - `+hungarian_seq`: training.
+  - `+hungarian_seq`: trained; step 4000 selected (test 33.71; embedding 1 alone 38.98, embeddings 2–5 at 0–4). Steps 5000 and 10000 being scored.
   - `+docstop@5000` (`--doc_grad_until 5000`) and `+one_label_shuffled`: start after wave 1 finishes.
 - **Wave 3** (seeds 1 and 2 of the joint pair) waits for the user's confirmation. Wave 4 (bidirectional) is optional.
