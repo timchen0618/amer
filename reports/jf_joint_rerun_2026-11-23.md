@@ -52,7 +52,7 @@ Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped u
 | F multi, no clip | 32.94 / · | 37.66 / · | 40.87 / · | 44.04 / · | 45.99 / · | 47.17 / · | 49.13 / · | 49.74 / 33.90 | 49.78 / 32.77 | 49.74 / 32.58 |
 | F multi + clip | · | · | · | · | 45.63 / 34.27 | · | · | · | 49.08 / 32.77 | 49.33 / 31.64 |
 | Joint single + clip | 69.62 / 47.27 | 72.06 / 45.39 | · | · | 72.22 / 43.50 | · | · | · | · | 72.18 / 42.37 |
-| Joint multi + clip | · | · | · | · | 69.22 / 38.42 | · | 61.16 / 29.76 | pending | · | pending |
+| Joint multi + clip | · | · | · | · | 69.22 / 38.42 | · | 61.16 / 29.76 | 58.40 / 26.74 | · | pending |
 
 Why the remaining cells are empty:
 - **Unclipped F runs:** F's queue scored dev at every step but test only at its selected steps. Only steps 10000 (single) and 8000/9000 (multi) are still on disk, and all of those already have test scores.
@@ -108,7 +108,7 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
 
 ## Pending
 
-- **Joint multi:** steps 8000 and 10000.
+- **Joint multi:** step 10000.
 - **Wave 2** (each adds one change to joint multi):
   - `+io_proj`: trained; step 6000 selected; being embedded.
   - `+hungarian_seq`: training.
