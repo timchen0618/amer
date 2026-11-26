@@ -275,6 +275,27 @@ The `.pth` file is a dict with keys: `step`, `model` (state dict), `optimizer`, 
 
 `load_retriever` (`src/inference_utils.py`) reads `opt.training_mode` from this saved `opt` to reconstruct the correct model class at inference time.
 
+## Storage: what lives on /archive (moved 2026-11-26)
+
+`/scratch` is 5 TB and nearly full, so finished checkpoints were moved to `/archive/hc3337/projects/autoregressive/`. **`/archive` is mounted on login nodes only**; compute nodes cannot see it. Before evaluating or embedding with one of these checkpoints, `rsync -a` it back to `/scratch` from a login node (or point the job at a copy).
+
+| What | Old location (now gone) | Now at |
+|---|---|---|
+| Nemotron runs `clean_v3_n_qampari_nemo_*` (22 runs) | `checkpoints/qampari/<run>/` | `/archive/hc3337/projects/autoregressive/checkpoints/qampari/<run>/` |
+| Qwen3-embedding runs `clean_v3_n_qampari_qw3_*` (19 runs; 21 were moved, 2 `olshuf` runs were then deleted) | `checkpoints/qampari/<run>/` | same, under `/archive/.../checkpoints/qampari/<run>/` |
+| Paper-repro training outputs (65 runs: `best_model/` + `best_model_linear.pt`) | `paper_repro_data/results/<model>/<dataset>_inf/<run>/` | `/archive/hc3337/projects/autoregressive/paper_repro_data/results/<model>/<dataset>_inf/<run>/` |
+
+- **Copy back (login node only):** `rsync -a /archive/hc3337/projects/autoregressive/checkpoints/qampari/<run>/checkpoint/step-N/ /scratch/hc3337/projects/autoregressive/checkpoints/qampari/<run>/checkpoint/step-N/` (copy one step, 3-14 GB, not the whole run; same pattern for `paper_repro_data/results/<model>/<ds>_inf/<run>/`).
+- **Scripts that will break on compute nodes for moved runs:** the repro scripts at tag `paper-repro-v1` (`scripts/paper_repro/eval_embed_search.sbatch:24`, `train.sbatch:26,35`) read/write `$D/results/<model>/<ds>_inf/<run>`; `full_eval_queue.sh`, `gen_embed_ckpt.sbatch`, `cheap_eval_ckpt.sbatch` take `CKPT=checkpoints/qampari/<run>`. Finished runs are skipped by the queue markers in `results/phaseC/`, but re-queueing a moved run needs a copy-back first. Nothing on `main` hard-codes the moved paths (checked 2026-11-26).
+- **Archive usage after the moves** (`myquota`, not re-measured by `find`): ~1.81 TB and ~16.6k of 20,000 files, i.e. ~3.4k file slots left.
+- **Deleted 2026-11-26 (not archived):** all `*olshuf*` checkpoints (8 runs: `clean_v3_n_qampari_S0_{10k_onelabel,cap10k_onelabel,cap10k_onelabel_causal_v2,cap10k_onelabel_causal_rseed1,single_10k_2step,single_10k_2step_causal_v2}_olshuf*` on /scratch and `qw3_S0_cap10k_onelabel_olshuf_v2`, `qw3_S0_single_10k_2step_1gpu_olshuf` after they had been archived; ~56G; their scores remain in the registry) and three `ladder_d_*.dead_11261017` folders (42G). Other deleted checkpoints: the `f_qampari_C_*` objective-audit runs and most J runs, deleted in earlier cleanups, so they cannot be re-evaluated.
+- **Not moved:** `clean_v3_n_qampari_qw3_S0_10k_onelabel_ioproj` (possibly still running) stays on `/scratch`. Everything else under `checkpoints/` stays on `/scratch`. Repro eval outputs (`paper_repro_data/eval`, `logs`, `training_datasets`) stay on `/scratch`.
+- **Marker:** `paper_repro_data/results/MOVED_TO_ARCHIVE.txt` records the repro move. Run directories keep their original layout, so only the root changes.
+- **`latest` symlinks** inside moved runs are repo-relative (`checkpoints/qampari/<run>/checkpoint/step-N`), so they dangle on `/archive`. Use the explicit `step-N` directory.
+- **The AMER Run Registry artifact** (claude.ai) has "Checkpoint path" and "Saved steps" columns; they were scanned on 2026-11-26 and should be re-scanned after any move. Re-scan with `training/inf_retriever/tools/all_runs/add_checkpoint_columns.py` (reads the pristine page `registry_pristine_2026-11-22.html` beside it, not the live artifact; usage in its docstring; also writes the list of on-disk runs missing from the registry). **`tools/all_runs/build_registry.py` + `template.html` regenerate the artifact without these columns**, so run the checkpoint-column script again after any rebuild.
+- **How it was moved:** `rsync -a`, then a zero-difference dry run plus a byte-size check, then deletion of the source, one run at a time. Quota: `/archive` is 2 TB and **20,000 files** (files + dirs both count), so tar up small-file folders rather than adding many.
+- **Retrieval results** are stored slim (`"_slim": 1`, ctxs = `{id, score}` only); rebuild with `training/inf_retriever/tools/slim_retrieval.py restore SLIM OUT --data <eval data>`. Manifests: `results/finetuned/slim_manifest.tsv`, `results/slim_manifest_2026-11-25.tsv`.
+
 ## Dependencies
 
 Key packages: `torch`, `transformers`, `peft` (LoRA), `datasets`, `faiss`, `sentence-transformers`, `accelerate`, `wandb`/`trackio`.

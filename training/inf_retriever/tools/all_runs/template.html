@@ -1,0 +1,222 @@
+<title>AMER Run Registry</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a lab-notebook register. Sticky section bar, glossary, then one wide scrolling table per section. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1b2330; --muted: #5d6878; --rule: #dde2ea; --rule-strong: #c3cad6;
+  --accent: #2a52be; --accent-soft: #e7edfb; --head: #eef1f6;
+  --pos: #1d7a46; --pos-bg: #e3f4ea; --neg: #b3361f; --neg-bg: #fbe7e2;
+  --mean-bg: #f2f4f8; --warn: #8a5a00; --warn-bg: #fdf1d8;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-cond: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --panel: #181d26; --ink: #e3e8f0; --muted: #96a1b2; --rule: #2a313d; --rule-strong: #3a4352;
+  --accent: #8aa8ff; --accent-soft: #1f2a45; --head: #1e2430;
+  --pos: #6fd19a; --pos-bg: #173326; --neg: #ff8f78; --neg-bg: #3a1d17;
+  --mean-bg: #1c222c; --warn: #f0c060; --warn-bg: #3a2e12; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --panel: #181d26; --ink: #e3e8f0; --muted: #96a1b2; --rule: #2a313d; --rule-strong: #3a4352;
+  --accent: #8aa8ff; --accent-soft: #1f2a45; --head: #1e2430;
+  --pos: #6fd19a; --pos-bg: #173326; --neg: #ff8f78; --neg-bg: #3a1d17;
+  --mean-bg: #1c222c; --warn: #f0c060; --warn-bg: #3a2e12; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 14px/1.5 var(--f-body); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; max-width: 1800px; margin: 0 auto; display: grid; gap: 28px; }
+header h1 { font: 600 1.75rem/1.2 var(--f-cond); margin: 0 0 6px; text-wrap: balance; letter-spacing: .01em; }
+header p { margin: 0; color: var(--muted); max-width: 75ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font: 500 .85rem var(--f-mono); color: var(--muted); }
+.stats b { color: var(--ink); font-weight: 500; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.bar nav a { font: 500 .8rem var(--f-cond); text-decoration: none; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 99px; letter-spacing: .02em; }
+.bar nav a:focus-visible, .bar input:focus-visible, tr.run:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.bar .ctl { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-left: auto; }
+.bar input[type=search] { font: .85rem var(--f-body); padding: 5px 9px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: var(--ink); width: 16rem; max-width: 100%; }
+.bar label { font-size: .82rem; color: var(--muted); display: flex; gap: 5px; align-items: center; cursor: pointer; }
+details.gloss { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 4px 20px 12px; }
+details.gloss summary { cursor: pointer; font: 600 1.05rem var(--f-cond); padding: 10px 0; }
+.gloss-body { columns: 2 34rem; column-gap: 40px; }
+.gloss-body h2 { font: 600 1rem var(--f-cond); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 14px 0 6px; break-after: avoid; }
+.gloss-body p, .gloss-body li { max-width: 70ch; }
+.gloss-body ul { padding-left: 18px; }
+.gloss-body li { margin: 3px 0; }
+.gloss-body table { border-collapse: collapse; font-size: .82rem; margin: 6px 0 10px; break-inside: avoid; }
+.gloss-body th, .gloss-body td { border-bottom: 1px solid var(--rule); padding: 3px 8px 3px 0; text-align: left; vertical-align: top; }
+.gloss-body code, td code { font: .82em var(--f-mono); }
+section.tbl h2 { font: 600 1.25rem/1.3 var(--f-cond); margin: 0 0 4px; text-wrap: balance; scroll-margin-top: 90px; }
+section.tbl .sub { color: var(--muted); margin: 0 0 10px; font-size: .88rem; max-width: 90ch; }
+.scroller { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+table.reg { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: .8rem; font-variant-numeric: tabular-nums; }
+table.reg th { position: sticky; top: 0; background: var(--head); font: 600 .74rem/1.2 var(--f-cond); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
+table.reg td { padding: 4px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; vertical-align: top; }
+table.reg td.num, table.reg th.num { text-align: right; font-family: var(--f-mono); }
+table.reg th.hl { color: var(--accent); }
+table.reg td.hl { background: var(--accent-soft); font-weight: 500; }
+table.reg td.name { font-family: var(--f-mono); font-size: .78rem; position: sticky; left: 0; background: var(--panel); border-right: 1px solid var(--rule); max-width: 26rem; overflow: hidden; text-overflow: ellipsis; }
+table.reg th.name { position: sticky; left: 0; z-index: 2; }
+table.reg td.tags { font-family: var(--f-mono); font-size: .74rem; color: var(--muted); white-space: normal; min-width: 12rem; max-width: 20rem; }
+tr.fam td { background: var(--bg); font: 600 .8rem var(--f-cond); letter-spacing: .03em; padding-top: 10px; color: var(--ink); border-bottom: 1px solid var(--rule-strong); }
+tr.fam td:first-child { position: sticky; left: 0; }
+tr.run { cursor: pointer; }
+tr.run:hover td { background: var(--head); }
+tr.run:hover td.hl { background: var(--accent-soft); }
+tr.mean td { background: var(--mean-bg); font-style: italic; }
+tr.mean td.name { background: var(--mean-bg); }
+tr.mean td.hl { font-style: normal; font-weight: 600; }
+td.pos { color: var(--pos); background: var(--pos-bg); }
+td.neg { color: var(--neg); background: var(--neg-bg); }
+.sd { color: var(--muted); font-size: .9em; }
+.pill { font: 500 .7rem var(--f-cond); letter-spacing: .03em; padding: 1px 7px; border-radius: 99px; background: var(--head); color: var(--muted); }
+.pill.running, .pill.queued { background: var(--accent-soft); color: var(--accent); }
+.pill.failed, .pill.ref { background: var(--warn-bg); color: var(--warn); }
+tr.detail td { white-space: normal; background: var(--bg); font-size: .8rem; padding: 10px 14px 14px; }
+tr.detail .dgrid { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 4px 14px; max-width: 110ch; }
+tr.detail .dgrid div:nth-child(odd) { color: var(--muted); font: 600 .72rem var(--f-cond); text-transform: uppercase; letter-spacing: .05em; padding-top: 2px; }
+tr.detail .dgrid div { overflow-wrap: anywhere; }
+.hide-rr .rr, .hide-tc .tc { display: none; }
+.empty { color: var(--muted); padding: 10px; }
+@media (max-width: 640px) { .bar .ctl { margin-left: 0; } table.reg td.name { max-width: 12rem; } }
+@media (prefers-reduced-motion: no-preference) { tr.run td { transition: background .12s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>AMER Run Registry</h1>
+    <p>Every multi-query retrieval run in <code>autoregressive/</code> launched on or after 2026-10-13, one row per run and seed. Test MRecall@100 on the full corpus, on all questions and on the paper's low-similarity third, with the selection rule behind each checkpoint and the gap to a matched single-query run.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="bar">
+    <nav id="toc" aria-label="Tables"></nav>
+    <div class="ctl">
+      <input type="search" id="q" placeholder="Filter runs, e.g. seq, rseed, LoRA" aria-label="Filter runs">
+      <label for="rr"><input type="checkbox" id="rr"> Show round-robin columns</label>
+    </div>
+  </div>
+
+  <details class="gloss" id="gloss" open>
+    <summary>How to read the tables</summary>
+    <div class="gloss-body" id="gloss-body"></div>
+  </details>
+
+  <main id="tables" style="display:grid;gap:32px"></main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script>
+const DATA = __DATA__;
+const GLOSSARY = __GLOSSARY__;
+const META = __META__;
+
+const TABLES = [
+  ["QAMPARI", "1_repro", "Q1", "AMER reproduction", "Paper code, LoRA LLM query encoder, frozen INF passage embeddings. QAMPARI, k = 5."],
+  ["QAMPARI", "2a_inf", "Q2a", "Frozen passage encoder · INF-Retriever-v1-1.5B", "Query model = INF-Retriever-v1-1.5B; passages embedded once by the untrained INF model."],
+  ["QAMPARI", "2b_nemotron", "Q2b", "Frozen passage encoder · Nemotron", "Query and frozen passage encoder = Nemotron embedding model (session N)."],
+  ["QAMPARI", "2c_qwen3", "Q2c", "Frozen passage encoder · Qwen3-Embedding", "Query and frozen passage encoder = Qwen3-Embedding (session N)."],
+  ["QAMPARI", "3_joint", "Q3", "Trained (joint) passage encoder · INF-Retriever-v1-1.5B", "Query and passage encoder share weights and train together; each evaluated checkpoint re-embeds the corpus."],
+  ["AmbigQA", "1_repro", "A1", "AmbigQA · AMER reproduction", "Paper code on AmbigQA, k = 2."],
+  ["AmbigQA", "2a_inf", "A2a", "AmbigQA · Frozen passage encoder · INF-Retriever-v1-1.5B", "F's recipe on AmbigQA (1,800 steps, k = 2)."],
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const num = (v, sd) => v ? `${esc(v)}${sd ? ` <span class="sd">±${esc(sd)}</span>` : ""}` : "";
+const gapCls = v => { const x = parseFloat(v); return isNaN(x) ? "num" : x > 0.005 ? "num pos" : x < -0.005 ? "num neg" : "num"; };
+
+function cols(joint, repro) {
+  const c = [
+    ["Run", "name", e => e.mean ? esc(e.name) : esc(e.name)],
+    ["Mode", "", e => esc(e.modek)],
+    ["Schedule", "", e => esc(e.sched)],
+    ["Training", "", e => esc(e.train)],
+    ["Extras", "tags", e => esc((e.xtags || "").replaceAll("+", " + "))],
+  ];
+  if (!repro) c.push(["Data", "", e => esc(e.data)]);
+  c.push(
+    ["Seed", "", e => esc(e.seedf)],
+    ["Status", "", e => e.status === "done" || e.status === "mean" ? "" : `<span class="pill ${esc(e.status)}">${esc(e.status)}</span>`],
+    ["Selection", "", e => esc(e.sel)],
+    ["Test all", "num hl", e => num(e.test_all, e.test_all_sd)],
+    ["Test low-sim", "num hl", e => num(e.test_lowsim, e.test_lowsim_sd)],
+    ["Single counterpart", "", e => e.cp ? `<code>${esc(e.cp)}</code>` : ""],
+    ["Gap all", "gap", e => num(e.gap_all, e.gap_all_sd), "gap_all"],
+    ["Gap low-sim", "gap", e => num(e.gap_low, e.gap_low_sd), "gap_low"],
+    ["RR all", "num rr", e => num(e.rr_all)],
+    ["RR low-sim", "num rr", e => num(e.rr_lowsim)],
+    ["Query cos", "num", e => esc(e.query_cos)],
+  );
+  if (joint) c.push(["Target-doc cos", "num tc", e => esc(e.target_doc_cos)]);
+  return c;
+}
+
+function famLabel(f) { return f.replace(/^\d+ /, ""); }
+
+function orderRows(rows) {
+  rows.sort((a, b) => (a.fam || "").localeCompare(b.fam || "") || (a.mean ? 1 : 0) - (b.mean ? 1 : 0) || (a.name || "").localeCompare(b.name || ""));
+  const means = {}; rows.filter(r => r.mean).forEach(m => means[m.members[m.members.length - 1]] = m);
+  const out = [];
+  rows.filter(r => !r.mean).forEach(r => { out.push(r); if (means[r.run_id]) out.push(means[r.run_id]); });
+  return out;
+}
+
+function detail(e, ncol) {
+  const items = [["Full id", e.mean ? e.members.join(", ") : e.run_id], ["Query model", e.query_model], ["Dev", e.dev], ["Large third", e.test_large3],
+    ["Score dir", e.score_dir], ["Source", e.source], ["Notes", e.notes], ["Checks", (e.checks || []).join("; ")]].filter(x => x[1]);
+  return `<tr class="detail"><td colspan="${ncol}"><div class="dgrid">${items.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join("")}</div></td></tr>`;
+}
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const main = document.getElementById("tables");
+  main.className = document.getElementById("rr").checked ? "" : "hide-rr";
+  main.innerHTML = "";
+  for (const [sec, cat, id, title, sub] of TABLES) {
+    let rows = DATA.filter(e => e.section === sec && e.category === cat);
+    if (q) rows = rows.filter(e => [e.run_id, e.name, e.xtags, e.sched, e.train, e.data, e.sel, e.status, e.cp, e.fam].join(" ").toLowerCase().includes(q));
+    const nrun = DATA.filter(e => e.section === sec && e.category === cat && !e.mean && e.mode !== "base").length;
+    const C = cols(cat === "3_joint", cat === "1_repro");
+    const s = document.createElement("section"); s.className = "tbl";
+    s.innerHTML = `<h2 id="${id}">${id} · ${esc(title)}</h2><p class="sub">${esc(sub)} ${nrun} runs.</p>`;
+    const wrap = document.createElement("div"); wrap.className = "scroller";
+    if (!rows.length) { wrap.innerHTML = `<div class="empty">No runs match “${esc(q)}”.</div>`; }
+    else {
+      let h = `<table class="reg"><thead><tr>${C.map(([n, cls]) => `<th class="${cls === "gap" ? "num" : cls}">${esc(n)}</th>`).join("")}</tr></thead><tbody>`;
+      let fam = null;
+      for (const e of orderRows(rows)) {
+        if (e.fam !== fam) { fam = e.fam; h += `<tr class="fam"><td colspan="${C.length}">${esc(famLabel(fam))}</td></tr>`; }
+        h += `<tr class="run${e.mean ? " mean" : ""}" tabindex="0" data-id="${esc(e.run_id)}">` + C.map(([n, cls, fn, key]) => {
+          const c = cls === "gap" ? gapCls(e[key]) : cls;
+          return `<td class="${c}"${cls === "name" ? ` title="${esc(e.run_id)}"` : ""}>${fn(e)}</td>`;
+        }).join("") + `</tr>`;
+      }
+      h += `</tbody></table>`;
+      wrap.innerHTML = h;
+      wrap.querySelectorAll("tr.run").forEach(tr => {
+        const toggle = () => {
+          const nx = tr.nextElementSibling;
+          if (nx && nx.classList.contains("detail")) { nx.remove(); return; }
+          const e = DATA.find(d => d.run_id === tr.dataset.id);
+          tr.insertAdjacentHTML("afterend", detail(e, C.length));
+        };
+        tr.addEventListener("click", toggle);
+        tr.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
+      });
+    }
+    s.appendChild(wrap); main.appendChild(s);
+  }
+}
+
+document.getElementById("toc").innerHTML = TABLES.map(t => `<a href="#${t[2]}">${t[2]}</a>`).join("");
+const runs = DATA.filter(e => !e.mean && e.mode !== "base" && e.status !== "ref");
+const by = s => runs.filter(e => e.status === s).length;
+document.getElementById("stats").innerHTML = `<span><b>${runs.length}</b> runs</span><span><b>${by("done")}</b> done</span><span><b>${by("running") + by("queued")}</b> running or queued</span><span><b>${DATA.filter(e => e.mean).length}</b> seed means</span><span>built ${esc(META.built)}</span>`;
+try { document.getElementById("gloss-body").innerHTML = marked.parse(GLOSSARY); }
+catch (err) { const pre = document.createElement("pre"); pre.textContent = GLOSSARY; pre.style.whiteSpace = "pre-wrap"; document.getElementById("gloss-body").appendChild(pre); }
+try { const v = localStorage.getItem("amer-rr"); if (v === "1") document.getElementById("rr").checked = true; } catch (err) {}
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("rr").addEventListener("change", ev => { try { localStorage.setItem("amer-rr", ev.target.checked ? "1" : "0"); } catch (err) {} render(); });
+render();
+</script>
