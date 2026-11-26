@@ -53,7 +53,7 @@ Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped u
 | F multi + clip | · | · | · | · | 45.63 / 34.27 | · | · | · | 49.08 / 32.77 | 49.33 / 31.64 |
 | Joint single + clip | 69.62 / 47.27 | 72.06 / 45.39 | · | · | 72.22 / 43.50 | · | · | · | · | 72.18 / 42.37 |
 | Joint multi + clip | · | · | · | · | 69.22 / 38.42 | · | 61.16 / 29.76 | 58.40 / 26.74 | · | 54.58 / 21.85 |
-| Joint multi + hungarian_seq | · | · | · | 66.57 / 33.71 | pending | · | · | · | · | pending |
+| Joint multi + hungarian_seq | · | · | · | 66.57 / 33.71 | 64.21 / 32.20 | · | · | · | · | pending |
 | Joint multi + io_proj | · | · | · | · | · | 62.63 / 31.26 | pending | · | · | pending |
 
 Why the remaining cells are empty:
@@ -86,6 +86,7 @@ Why the remaining cells are empty:
 | Joint multi + clip, 8000 | 30.51 | 0.56 | 0.75 | 0.75 | 0.00 | 26.74 |
 | Joint multi + clip, 10000 | 28.25 | 0.19 | 0.75 | 0.56 | 0.00 | 21.85 |
 | Joint multi + hungarian_seq, 4000 | 38.98 | 0.75 | 0.00 | 0.94 | 3.77 | 33.71 |
+| Joint multi + hungarian_seq, 5000 | 36.16 | 1.13 | 0.00 | 0.75 | 1.51 | 32.20 |
 | Joint multi + io_proj, 6000 | 33.15 | 0.56 | 2.07 | 0.38 | 1.69 | 31.26 |
 
 For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.17, 38.42 on test. Adding embeddings never helps.
@@ -120,6 +121,6 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
 
 - **Wave 2** (each adds one change to joint multi):
   - `+io_proj`: trained; step 6000 selected (test 31.26; embedding 1 alone 33.15, embeddings 2–5 at 0–2). Steps 7000 and 10000 being scored; step 5000 was pruned before the selection change.
-  - `+hungarian_seq`: trained; step 4000 selected (test 33.71; embedding 1 alone 38.98, embeddings 2–5 at 0–4). Steps 5000 and 10000 being scored.
-  - `+docstop@5000` (`--doc_grad_until 5000`) and `+one_label_shuffled`: start after wave 1 finishes.
+  - `+hungarian_seq`: trained; step 4000 selected (test 33.71; embedding 1 alone 38.98, embeddings 2–5 at 0–4). Step 5000: test 32.20 (embedding 1 alone 36.16). Step 10000 being scored.
+  - `+docstop@5000` (`--doc_grad_until 5000`): training since 2026-11-26. `+one_label_shuffled`: waiting for GPUs. (Their first launch on 11-24 never trained; the drivers died when /scratch filled up.)
 - **Wave 3** (seeds 1 and 2 of the joint pair) waits for the user's confirmation. Wave 4 (bidirectional) is optional.
