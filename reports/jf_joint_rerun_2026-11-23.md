@@ -123,6 +123,6 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
 
 - **Wave 2** (each adds one change to joint multi):
   - `+io_proj`: trained; step 6000 selected (test 31.26; embedding 1 alone 33.15, embeddings 2–5 at 0–2). Step 7000: test 27.50. Step 10000 being scored; step 5000 was pruned before the selection change.
-  - `+hungarian_seq`: trained; step 4000 selected (test 33.71; embedding 1 alone 38.98, embeddings 2–5 at 0–4). Step 5000: test 32.20 (embedding 1 alone 36.16). Step 10000: 24.48.
+  - `+hungarian_seq`: **done**. Step 4000 selected (test 33.71); step 5000 32.20; step 10000 24.48. Only step 4000 is kept.
   - `+docstop@5000` (`--doc_grad_until 5000`): training since 2026-11-26. `+one_label_shuffled`: waiting for GPUs. (Their first launch on 11-24 never trained; the drivers died when /scratch filled up.)
 - **Wave 3** (seeds 1 and 2 of the joint pair) waits for the user's confirmation. Wave 4 (bidirectional) is optional.
