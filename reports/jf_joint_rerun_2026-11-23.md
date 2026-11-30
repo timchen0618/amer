@@ -45,6 +45,25 @@ Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped u
 | **Joint single + clip** | trained | 1000 | 69.62 | **47.27** | old joint single (best): 53.30 |
 | Joint multi + clip | trained | 7000 | 61.16 | 29.76 | old joint multi (best): 49.53 |
 
+## Summary: selected step, best evaluated step, and the low-sim subset
+
+Low-sim = the paper's hard third of QAMPARI test (177 questions whose golds lie farthest apart in INF space; `data/qampari/test531_lowsim_indices_paper.txt`). Rescored from saved lists with `tools/all_runs/rescore_lowsim.py`; CSV: `reports/jf_lowsim/rescore_jf_2026-11-30.csv`. "Best" is the best test among the 3–4 evaluated steps, so it is optimistic. One standard error ≈ 2 points on full test, ≈ 3.5 on low-sim. Seed 0 only.
+
+| Run | Doc encoder | Query embs | Selected step (dev loss) | Test | Low-sim | Best evaluated step | Test | Low-sim |
+|---|---|---|---|---|---|---|---|---|
+| Untrained INF-Retriever | — | 1 | — | 24.48 | 9.60 | — | — | — |
+| F single + clip | frozen | 1 | 5000 | 34.84 | 25.42 | 8000 | 35.40 | 25.42 |
+| F multi + clip | frozen | 5 | 9000 | 32.77 | 25.42 | 5000 | 34.27 | 24.86 |
+| **Joint single + clip** | trained | 1 | 1000 | **47.27** | **38.98** | 1000 | **47.27** | **38.98** |
+| Joint multi + clip | trained | 5 | 7000 | 29.76 | 25.42 | 5000 | 38.42 | 32.77 |
+| + hungarian_seq | trained | 5 | 4000 | 33.71 | 27.12 | 4000 | 33.71 | 27.12 |
+| + io_proj | trained | 5 | 6000 | 31.26 | 29.38 | 6000 | 31.26 | 29.38 |
+| + docstop@5000 (partial) | trained | 5 | 5000 | 38.42 | 32.77 | 5000 | 38.42 | 32.77 |
+| + one_label_shuffled | trained | 5 | 7000 | 38.04 | 31.07 | 5000 | 41.81 | 32.77 |
+
+- No multi-query run beats its single-query counterpart on low-sim, the subset where multiple query embeddings should help most: frozen 25.42 vs 25.42; joint at best 32.77 vs 38.98 (−6.2).
+- one_label_shuffled's +3.4 on full test (step 5000) does not show on low-sim (32.77, same as joint multi).
+
 ## All scores we have (dev / test; "·" = not evaluated, checkpoint deleted)
 
 | Run | 1000 | 2000 | 3000 | 4000 | 5000 | 6000 | 7000 | 8000 | 9000 | 10000 |
