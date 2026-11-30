@@ -1,6 +1,6 @@
 # JF: joint document-encoder runs on F's recipe (interim, 2026-11-23)
 
-Status (2026-11-28): wave 1 done; wave 2: `+hungarian_seq` and `+io_proj` done, `+docstop@5000` being scored, `+one_label_shuffled` training. Earlier joint runs
+Status (2026-11-30): waves 1 and 2 done; wave 3 (seeds 1 and 2 of the joint pair) training since 2026-11-30 01:52. Earlier joint runs
 (old recipe) are recorded in `reports/joint_doc_encoder_runs_2026-11-20.md`. Code: main `0249530` (`training/inf_retriever/tools/jf/`).
 
 ## Setup
@@ -32,6 +32,7 @@ All runs use F's S0 recipe, with gradient clipping added.
 | Joint multi + io_proj | 3.12 | 1886.0 | 11.0% | 5.0000 |
 | Joint multi + hungarian_seq (at step 8650) | 2.81 | 97.5 | 13.2% | 5.0000 |
 | Joint multi + docstop@5000 | 3.00 | 189.6 | 10.0% | 5.0000 |
+| Joint multi + one_label_shuffled | 2.80 | 230.3 | 5.1% | 5.0000 |
 
 Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped updates per step.
 
@@ -56,7 +57,8 @@ Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped u
 | Joint multi + clip | · | · | · | · | 69.22 / 38.42 | · | 61.16 / 29.76 | 58.40 / 26.74 | · | 54.58 / 21.85 |
 | Joint multi + hungarian_seq | · | · | · | 66.57 / 33.71 | 64.21 / 32.20 | · | · | · | · | 54.90 / 24.48 |
 | Joint multi + io_proj | · | · | · | · | · | 62.63 / 31.26 | 59.58 / 27.50 | · | · | 55.96 / 22.22 |
-| Joint multi + docstop@5000 (as run, see finding 9) | · | · | · | pending | pending | · | · | · | · | pending |
+| Joint multi + docstop@5000 (as run, see finding 9) | · | · | · | 67.95 / 35.97 | 69.17 / 38.42 | · | · | · | · | 63.85 / 32.02 |
+| Joint multi + one_label_shuffled | · | · | · | · | 71.41 / **41.81** | · | 68.85 / 38.04 | 65.43 / 32.20 | · | 60.11 / 28.06 |
 
 Why the remaining cells are empty:
 - **Unclipped F runs:** F's queue scored dev at every step but test only at its selected steps. Only steps 10000 (single) and 8000/9000 (multi) are still on disk, and all of those already have test scores.
@@ -72,6 +74,7 @@ Why the remaining cells are empty:
 | Joint multi + clip | 7000 0.927, 8000 1.033, 6000 1.059, 5000 1.104, …, 10000 1.193 |
 | Joint multi + io_proj | 6000 0.965, 7000 0.973, 5000 1.002, 8000 1.059, …, 10000 1.171 |
 | Joint multi + docstop@5000 | 5000 1.104, 4000 1.141, 3000 1.207, 2000 1.356, 6000 1.570, …, 8000 1.606, 1000 1.704 (jumps 1.104 → 1.516 at step 5250) |
+| Joint multi + one_label_shuffled | 7000 1.019, 8000 1.033, 6000 1.046, 5000 1.075, 9000 1.104, …, 10000 1.171, 1000 1.659 |
 | Joint multi + hungarian_seq | 4000 1.216, 5000 1.220, 7000 1.249, 3000 1.259, …, 9000 1.412, 10000 1.542, 1000 1.585 |
 
 ## Each query embedding alone (test MRecall@100; embedding 1 … 5)
@@ -94,6 +97,13 @@ Why the remaining cells are empty:
 | Joint multi + io_proj, 6000 | 33.15 | 0.56 | 2.07 | 0.38 | 1.69 | 31.26 |
 | Joint multi + io_proj, 7000 | 30.13 | 0.00 | 0.19 | 0.00 | 0.38 | 27.50 |
 | Joint multi + io_proj, 10000 | 27.12 | 0.00 | 0.38 | 0.00 | 0.19 | 22.22 |
+| Joint multi + docstop@5000, 4000 | 38.79 | 5.46 | 9.04 | 5.27 | 2.82 | 35.97 |
+| Joint multi + docstop@5000, 5000 | 39.17 | 11.30 | 10.73 | 6.21 | 6.21 | 38.42 |
+| Joint multi + docstop@5000, 10000 | 29.19 | 8.47 | 11.86 | 14.50 | 18.27 | 32.02 |
+| Joint multi + one_label_shuffled, 5000 | 43.31 | 13.37 | 5.46 | 4.52 | 3.77 | 41.81 |
+| Joint multi + one_label_shuffled, 7000 | 38.98 | 6.21 | 3.20 | 3.77 | 3.58 | 38.04 |
+| Joint multi + one_label_shuffled, 8000 | 38.98 | 0.75 | 0.00 | 0.38 | 1.13 | 32.20 |
+| Joint multi + one_label_shuffled, 10000 | 35.03 | 0.38 | 0.00 | 0.00 | 0.19 | 28.06 |
 
 For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.17, 38.42 on test. Adding embeddings never helps.
 
@@ -127,12 +137,18 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
    - The one-label update (`finetuning_multi_paper.py`, `_install_one_label_step`) calls `model(**extra, ...)` without `doc_grad`, so it defaults to `True`. After step 5000, half of the optimizer updates still backpropagate through the documents.
    - Dev loss jumps at once, from 1.104 at step 5000 to 1.516 at step 5250, and stays at 1.57–1.61 to step 10000.
    - Steps 4000 and 5000 come before the switch, so they replicate joint multi (seed 0; joint multi scored 38.42 at step 5000). Step 10000 measures this partial version. A true freeze would copy the encoder into a separate frozen document encoder at step 5000 (the frozen F classes already have `self.doc_encoder`) and pass `doc_grad` to the one-label update.
+   - Results: step 5000 reproduces joint multi exactly on test (38.42; dev 69.17 vs 69.22), so evaluation is deterministic. Step 4000: 35.97.
+   - Step 10000: 32.02, against 21.85 for plain joint multi. Even this partial stop slows the late collapse, and embeddings 2–5 stay alive (8–18 on test, vs 0–1). Embedding 1 still drops (39.17 → 29.19), so it does not beat step 5000.
+10. **`+one_label_shuffled` gives the best joint multi score so far, at step 5000: 41.81 test** (embedding 1 alone 43.31), +3.4 over joint multi at the same step (≈ 1.7 standard errors, one seed).
+   - The dev-loss rule picks step 7000 (38.04), and it still collapses later: 32.20 at 8000, 28.06 at 10000, with embeddings 2–5 at 0–1.
+   - Still below joint single (47.27), and the extra embeddings still do not help: embedding 1 alone beats RRF at every step.
 
 ## Pending
 
 - **Wave 2** (each adds one change to joint multi):
   - `+io_proj`: **done**. Step 6000 selected (test 31.26); step 7000 27.50; step 10000 22.22. Step 5000 was pruned before the selection change.
   - `+hungarian_seq`: **done**. Step 4000 selected (test 33.71); step 5000 32.20; step 10000 24.48. Only step 4000 is kept.
-  - `+docstop@5000` (`--doc_grad_until 5000`, partial; see finding 9): trained 2026-11-27. Scoring steps 5000 (retrieval running), 4000 and 10000.
-  - `+one_label_shuffled`: training (step ~8900 of 10000 on 2026-11-28); step 5000 embedding running.
-- **Wave 3** (seeds 1 and 2 of the joint pair; approved 2026-11-26) starts automatically after all four wave 2 runs finish (`tools/jf/jf_wave3.sh`). Wave 4 (bidirectional) is optional.
+  - `+docstop@5000` (partial; see finding 9): **done**. Step 5000 selected (test 38.42); 4000 35.97; 10000 32.02.
+  - `+one_label_shuffled`: **done**. Step 7000 selected (test 38.04); 5000 41.81; 8000 32.20; 10000 28.06.
+- **Wave 3** (seeds 1 and 2 of joint multi and joint single): launched 2026-11-30 01:52. Logs confirm `seed: 1` / `seed: 2` and clipping at 5.0 (`jf_clipcheck` PASS so far). Steps 5000, the 2 lowest dev-loss steps and 10000 will be scored.
+- A true document-encoder freeze (finding 9) is not queued; the user will decide later. Wave 4 (bidirectional) is optional.
