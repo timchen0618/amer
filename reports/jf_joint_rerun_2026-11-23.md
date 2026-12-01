@@ -1,6 +1,6 @@
 # JF: joint document-encoder runs on F's recipe (interim, 2026-11-23)
 
-Status (2026-11-30): waves 1 and 2 done; wave 3 (seeds 1 and 2 of the joint pair) training since 2026-11-30 01:52. Earlier joint runs
+Status (2026-12-01): waves 1 and 2 done; wave 3 (seeds 1 and 2 of the joint pair) trained, being scored (1 of 16 evaluations in). Earlier joint runs
 (old recipe) are recorded in `reports/joint_doc_encoder_runs_2026-11-20.md`. Code: main `0249530` (`training/inf_retriever/tools/jf/`).
 
 ## Setup
@@ -33,6 +33,10 @@ All runs use F's S0 recipe, with gradient clipping added.
 | Joint multi + hungarian_seq (at step 8650) | 2.81 | 97.5 | 13.2% | 5.0000 |
 | Joint multi + docstop@5000 | 3.00 | 189.6 | 10.0% | 5.0000 |
 | Joint multi + one_label_shuffled | 2.80 | 230.3 | 5.1% | 5.0000 |
+| Joint single + clip, seed 1 | 1.48 | 23.0 | 3.4% | 5.0000 |
+| Joint single + clip, seed 2 | 1.48 | 23.3 | 3.3% | 5.0000 |
+| Joint multi + clip, seed 1 | 3.37 | 2710.2 | 10.6% | 5.0000 |
+| Joint multi + clip, seed 2 | 3.12 | 358.0 | 11.8% | 5.0000 |
 
 Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped updates per step.
 
@@ -169,5 +173,7 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
   - `+hungarian_seq`: **done**. Step 4000 selected (test 33.71); step 5000 32.20; step 10000 24.48. Only step 4000 is kept.
   - `+docstop@5000` (partial; see finding 9): **done**. Step 5000 selected (test 38.42); 4000 35.97; 10000 32.02.
   - `+one_label_shuffled`: **done**. Step 7000 selected (test 38.04); 5000 41.81; 8000 32.20; 10000 28.06.
-- **Wave 3** (seeds 1 and 2 of joint multi and joint single): launched 2026-11-30 01:52. Logs confirm `seed: 1` / `seed: 2` and clipping at 5.0 (`jf_clipcheck` PASS so far). Steps 5000, the 2 lowest dev-loss steps and 10000 will be scored.
+- **Wave 3** (seeds 1 and 2 of joint multi and joint single): all four trained by 2026-12-01 06:15 (`seed: 1` / `seed: 2` in the logs; `jf_clipcheck` PASS). Scoring steps 5000, the 2 lowest dev-loss steps and 10000.
+  - Dev-loss picks: single seed 1 → 1000, 2000; single seed 2 → 3000, 2000; multi seed 1 → 7000, 6000; multi seed 2 → 7000, 6000 (same as seed 0 for multi).
+  - First result: joint single seed 1, step 5000: dev 72.67 / test 42.00 (seed 0: 43.50).
 - A true document-encoder freeze (finding 9) is not queued; the user will decide later. Wave 4 (bidirectional) is optional.
