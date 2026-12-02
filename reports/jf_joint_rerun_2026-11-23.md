@@ -1,6 +1,6 @@
 # JF: joint document-encoder runs on F's recipe (interim, 2026-11-23)
 
-Status (2026-12-01): waves 1 and 2 done; wave 3 (seeds 1 and 2 of the joint pair) trained, being scored (1 of 16 evaluations in). Earlier joint runs
+Status (2026-12-01): waves 1 and 2 done; wave 3 (seeds 1 and 2 of the joint pair) trained, being scored (8 of 16 evaluations in). Earlier joint runs
 (old recipe) are recorded in `reports/joint_doc_encoder_runs_2026-11-20.md`. Code: main `0249530` (`training/inf_retriever/tools/jf/`).
 
 ## Setup
@@ -175,5 +175,8 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
   - `+one_label_shuffled`: **done**. Step 7000 selected (test 38.04); 5000 41.81; 8000 32.20; 10000 28.06.
 - **Wave 3** (seeds 1 and 2 of joint multi and joint single): all four trained by 2026-12-01 06:15 (`seed: 1` / `seed: 2` in the logs; `jf_clipcheck` PASS). Scoring steps 5000, the 2 lowest dev-loss steps and 10000.
   - Dev-loss picks: single seed 1 → 1000, 2000; single seed 2 → 3000, 2000; multi seed 1 → 7000, 6000; multi seed 2 → 7000, 6000 (same as seed 0 for multi).
-  - First result: joint single seed 1, step 5000: dev 72.67 / test 42.00 (seed 0: 43.50).
+  - Results so far (test; seed 0 / seed 1 / seed 2):
+    - Joint single, step 5000: 43.50 / 42.00 / 44.44. Selected step: 47.27 (1000) / 42.37 (1000) / 42.56 (3000). Seed 1 step 2000: 41.62.
+    - Joint multi, step 5000: 38.42 / 39.74 / 35.59. Selected step 7000: 29.76 / 31.26 / pending.
+  - 2026-12-02 ~15:41: login node a-5 rebooted and killed the drivers; restarted on a-0 by `tools/jf/jf_resume_wave3.sh` (drivers with a running embedding array restart only after it ends).
 - A true document-encoder freeze (finding 9) is not queued; the user will decide later. Wave 4 (bidirectional) is optional.
