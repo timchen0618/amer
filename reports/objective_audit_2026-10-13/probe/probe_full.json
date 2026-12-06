@@ -1,0 +1,1486 @@
+{
+ "base:/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_C_multi/checkpoint/step-2250": {
+  "label": "base(EmbeddingModelFrozenDocEnc)",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": true,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 194.40640502929688,
+    "norm_output": 191.73081298828126,
+    "norm_token": 0.6233412363545088,
+    "tf_best_unfed_cos": 0.8299687147140503,
+    "tf_copy_cos": 0.8776084423065186,
+    "tf_copy_match": 0.93125,
+    "tf_top1_fed": 0.9390625,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.8456653952598572,
+    "free_cos_q1_q0": 0.8456653952598572,
+    "free_cos_q2_prev": 0.9424705088138581,
+    "free_cos_q2_q0": 0.7123667955398559,
+    "free_cos_q3_prev": 0.9711838066577911,
+    "free_cos_q3_q0": 0.6353545308113098,
+    "free_cos_q4_prev": 0.982467520236969,
+    "free_cos_q4_q0": 0.5902743458747863,
+    "free_repeat_cos": 0.9354468047618866,
+    "free_repeat_top1": 0.771875,
+    "free_top1_gold": 0.740625,
+    "norm_gold": 194.40640502929688,
+    "norm_output": 194.97331909179687,
+    "norm_token": 0.6233412363545088
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.08201906985292833,
+    "batch_feed_over_own": 2.0455420712629953,
+    "cos_own_feed": 0.08306030680735906,
+    "feed_norm": 0.0007210495386971161,
+    "feed_over_own": 1.1561325838168461,
+    "own_norm": 0.0006781688619715472,
+    "share_feed_opposes": 0.05555555555555555
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.09723055797318618,
+    "batch_feed_over_own": 5.783512353897095,
+    "cos_own_feed": 0.07633320738871892,
+    "feed_norm": 0.0028666437913974128,
+    "feed_over_own": 4.612813671429952,
+    "own_norm": 0.0006740357688007256,
+    "share_feed_opposes": 0.041666666666666664
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_C_multi/checkpoint/step-1500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_C_multi/checkpoint/step-1500",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": true,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 194.208076171875,
+    "norm_output": 51.90892791748047,
+    "norm_token": 0.623546148869251,
+    "tf_best_unfed_cos": 0.21897622495889663,
+    "tf_copy_cos": 0.49538383781909945,
+    "tf_copy_match": 0.9453125,
+    "tf_top1_fed": 0.946875,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.9246741831302643,
+    "free_cos_q1_q0": 0.9246741831302643,
+    "free_cos_q2_prev": 0.978226262331009,
+    "free_cos_q2_q0": 0.8645820915699005,
+    "free_cos_q3_prev": 0.9876868247985839,
+    "free_cos_q3_q0": 0.8199802458286285,
+    "free_cos_q4_prev": 0.9922750651836395,
+    "free_cos_q4_q0": 0.7862734198570251,
+    "free_repeat_cos": 0.9707155823707581,
+    "free_repeat_top1": 0.8296875,
+    "free_top1_gold": 0.965625,
+    "norm_gold": 194.208076171875,
+    "norm_output": 68.44604919433594,
+    "norm_token": 0.623546148869251
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.006254613554726045,
+    "batch_feed_over_own": 0.33929744611183804,
+    "cos_own_feed": 0.0006307326257228851,
+    "feed_norm": 0.0002361619869285884,
+    "feed_over_own": 0.1984278274079164,
+    "own_norm": 0.0012983715084070961,
+    "share_feed_opposes": 0.5833333333333334
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.006520789892723163,
+    "batch_feed_over_own": 1.1010846396287282,
+    "cos_own_feed": 0.005534398563516636,
+    "feed_norm": 0.001007305826836576,
+    "feed_over_own": 0.8991674880186716,
+    "own_norm": 0.0012433866310554247,
+    "share_feed_opposes": 0.4895833333333333
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_C_multi/checkpoint/step-2250": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_C_multi/checkpoint/step-2250",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": true,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 194.52980712890624,
+    "norm_output": 50.118353271484374,
+    "norm_token": 0.6233739766352131,
+    "tf_best_unfed_cos": 0.21639821529388428,
+    "tf_copy_cos": 0.49068917632102965,
+    "tf_copy_match": 0.9546875,
+    "tf_top1_fed": 0.9625,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.8969520509243012,
+    "free_cos_q1_q0": 0.8969520509243012,
+    "free_cos_q2_prev": 0.9479425370693206,
+    "free_cos_q2_q0": 0.7964327096939087,
+    "free_cos_q3_prev": 0.9607530355453491,
+    "free_cos_q3_q0": 0.7414716720581055,
+    "free_cos_q4_prev": 0.9702852547168732,
+    "free_cos_q4_q0": 0.7183377861976623,
+    "free_repeat_cos": 0.9439832210540772,
+    "free_repeat_top1": 0.7703125,
+    "free_top1_gold": 0.9703125,
+    "norm_gold": 194.52980712890624,
+    "norm_output": 66.04366943359375,
+    "norm_token": 0.6233739766352131
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.016755503602325916,
+    "batch_feed_over_own": 0.45079771677652997,
+    "cos_own_feed": 0.002944403379741642,
+    "feed_norm": 0.00035381427975759533,
+    "feed_over_own": 0.736405129233996,
+    "own_norm": 0.0013895429632005591,
+    "share_feed_opposes": 0.5
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.000933981811006864,
+    "batch_feed_over_own": 1.1703566114107768,
+    "cos_own_feed": 0.004800565366167575,
+    "feed_norm": 0.0013133057800587267,
+    "feed_over_own": 1.6038464506467183,
+    "own_norm": 0.001330834929831326,
+    "share_feed_opposes": 0.4895833333333333
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_C_multi/checkpoint/step-2500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_C_multi/checkpoint/step-2500",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": true,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 194.2625927734375,
+    "norm_output": 49.915278930664066,
+    "norm_token": 0.6236184695787526,
+    "tf_best_unfed_cos": 0.21235501915216445,
+    "tf_copy_cos": 0.4905438214540482,
+    "tf_copy_match": 0.95,
+    "tf_top1_fed": 0.9359375,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.892557567358017,
+    "free_cos_q1_q0": 0.892557567358017,
+    "free_cos_q2_prev": 0.940771073102951,
+    "free_cos_q2_q0": 0.7809520840644837,
+    "free_cos_q3_prev": 0.9545385301113128,
+    "free_cos_q3_q0": 0.7168190956115723,
+    "free_cos_q4_prev": 0.9596808612346649,
+    "free_cos_q4_q0": 0.6905855894088745,
+    "free_repeat_cos": 0.9368870198726654,
+    "free_repeat_top1": 0.7734375,
+    "free_top1_gold": 0.9171875,
+    "norm_gold": 194.2625927734375,
+    "norm_output": 65.15445129394531,
+    "norm_token": 0.6236184695787526
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.010992135774965087,
+    "batch_feed_over_own": 0.8008620341618856,
+    "cos_own_feed": 0.008575367120405039,
+    "feed_norm": 0.0005943061211534465,
+    "feed_over_own": 0.47291294236977893,
+    "own_norm": 0.0013498344730275373,
+    "share_feed_opposes": 0.4444444444444444
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.010946500270316998,
+    "batch_feed_over_own": 1.6010385950406392,
+    "cos_own_feed": 0.0033334522740915418,
+    "feed_norm": 0.0016815732039200764,
+    "feed_over_own": 1.3589223623275757,
+    "own_norm": 0.0013362850489405294,
+    "share_feed_opposes": 0.4583333333333333
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_A_multi/checkpoint/step-2250": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_A_multi/checkpoint/step-2250",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": true,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 194.49275146484376,
+    "norm_output": 47.08811431884766,
+    "norm_token": 0.6237165425768306,
+    "tf_best_unfed_cos": 0.21235046535730362,
+    "tf_copy_cos": 0.48691657483577727,
+    "tf_copy_match": 0.946875,
+    "tf_top1_fed": 0.940625,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.8723556399345398,
+    "free_cos_q1_q0": 0.8723556399345398,
+    "free_cos_q2_prev": 0.9043521523475647,
+    "free_cos_q2_q0": 0.755312705039978,
+    "free_cos_q3_prev": 0.9157852590084076,
+    "free_cos_q3_q0": 0.7626232385635376,
+    "free_cos_q4_prev": 0.9322648525238038,
+    "free_cos_q4_q0": 0.8501084089279175,
+    "free_repeat_cos": 0.906189477443695,
+    "free_repeat_top1": 0.690625,
+    "free_top1_gold": 0.94375,
+    "norm_gold": 194.49275146484376,
+    "norm_output": 63.83449829101563,
+    "norm_token": 0.6237165425768306
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.007452280726283789,
+    "batch_feed_over_own": 0.4500623991092046,
+    "cos_own_feed": -0.007276519770837492,
+    "feed_norm": 0.0003383344495280956,
+    "feed_over_own": 0.33725125590960187,
+    "own_norm": 0.0013243824359960854,
+    "share_feed_opposes": 0.6111111111111112
+   },
+   "rate_1": {
+    "batch_cos_own_feed": -0.00250133965164423,
+    "batch_feed_over_own": 1.009248246749242,
+    "cos_own_feed": -0.000439305246497194,
+    "feed_norm": 0.0010597973984355729,
+    "feed_over_own": 1.1129569113254547,
+    "own_norm": 0.001226751774083823,
+    "share_feed_opposes": 0.46875
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_multi/checkpoint/step-750": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_multi/checkpoint/step-750",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 84.76865417480468,
+    "norm_output": 54.172957763671874,
+    "norm_token": 0.6227635756997584,
+    "tf_best_unfed_cos": 0.3934869527816772,
+    "tf_copy_cos": 0.7371956169605255,
+    "tf_copy_match": 0.9640625,
+    "tf_top1_fed": 0.9265625,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.7185736298561096,
+    "free_cos_q1_q0": 0.7185736298561096,
+    "free_cos_q2_prev": 0.6161968410015106,
+    "free_cos_q2_q0": 0.6812637865543365,
+    "free_cos_q3_prev": 0.7599565505981445,
+    "free_cos_q3_q0": 0.6335358858108521,
+    "free_cos_q4_prev": 0.7519347310066223,
+    "free_cos_q4_q0": 0.6377229213714599,
+    "free_repeat_cos": 0.7116654276847839,
+    "free_repeat_top1": 0.2171875,
+    "free_top1_gold": 0.946875,
+    "norm_gold": 84.76865417480468,
+    "norm_output": 55.031861572265626,
+    "norm_token": 0.6227635756997584
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.01391517324373126,
+    "batch_feed_over_own": 1.6909680863221486,
+    "cos_own_feed": -0.022324627679255273,
+    "feed_norm": 0.0010474638838786632,
+    "feed_over_own": 1.0514520903428395,
+    "own_norm": 0.001384508873646458,
+    "share_feed_opposes": 0.6388888888888888
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.0035812421701848507,
+    "batch_feed_over_own": 2.172838350137075,
+    "cos_own_feed": 0.010215732268989086,
+    "feed_norm": 0.0032015478160853186,
+    "feed_over_own": 3.1851395765940347,
+    "own_norm": 0.0012303688369380932,
+    "share_feed_opposes": 0.4375
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_multi/checkpoint/step-1500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_multi/checkpoint/step-1500",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 62.507247314453124,
+    "norm_output": 46.03603698730469,
+    "norm_token": 0.6235793822589405,
+    "tf_best_unfed_cos": 0.40088891685009004,
+    "tf_copy_cos": 0.7346054077148437,
+    "tf_copy_match": 0.965625,
+    "tf_top1_fed": 0.9234375,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.7002043664455414,
+    "free_cos_q1_q0": 0.7002043664455414,
+    "free_cos_q2_prev": 0.6663490831851959,
+    "free_cos_q2_q0": 0.7210992991924285,
+    "free_cos_q3_prev": 0.6630390346050262,
+    "free_cos_q3_q0": 0.6895730197429657,
+    "free_cos_q4_prev": 0.5965191960334778,
+    "free_cos_q4_q0": 0.6739512264728547,
+    "free_repeat_cos": 0.6565279185771942,
+    "free_repeat_top1": 0.134375,
+    "free_top1_gold": 0.9359375,
+    "norm_gold": 62.507247314453124,
+    "norm_output": 47.31484710693359,
+    "norm_token": 0.6235793822589405
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.02514585852622986,
+    "batch_feed_over_own": 0.8095144083102545,
+    "cos_own_feed": 0.007845728968580564,
+    "feed_norm": 0.0007090701255947351,
+    "feed_over_own": 0.6488502447803816,
+    "own_norm": 0.0015668018604628742,
+    "share_feed_opposes": 0.5555555555555556
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.021072724523643654,
+    "batch_feed_over_own": 1.5900590618451436,
+    "cos_own_feed": 0.01754736714065075,
+    "feed_norm": 0.002239396368774275,
+    "feed_over_own": 3.466696580251058,
+    "own_norm": 0.0012210177568097909,
+    "share_feed_opposes": 0.4270833333333333
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_multi/checkpoint/step-1750": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_multi/checkpoint/step-1750",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 54.8194189453125,
+    "norm_output": 46.71870910644531,
+    "norm_token": 0.6229903085901297,
+    "tf_best_unfed_cos": 0.3957685738801956,
+    "tf_copy_cos": 0.724747383594513,
+    "tf_copy_match": 0.959375,
+    "tf_top1_fed": 0.9484375,
+    "tf_top1_unfed": 0.0015625
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6782078266143798,
+    "free_cos_q1_q0": 0.6782078266143798,
+    "free_cos_q2_prev": 0.6672447800636292,
+    "free_cos_q2_q0": 0.6758883476257325,
+    "free_cos_q3_prev": 0.6614008963108062,
+    "free_cos_q3_q0": 0.6815232813358307,
+    "free_cos_q4_prev": 0.6265996158123016,
+    "free_cos_q4_q0": 0.6694195985794067,
+    "free_repeat_cos": 0.6583633065223694,
+    "free_repeat_top1": 0.1359375,
+    "free_top1_gold": 0.953125,
+    "norm_gold": 54.8194189453125,
+    "norm_output": 47.61408386230469,
+    "norm_token": 0.6229903085901297
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.03100916324183345,
+    "batch_feed_over_own": 0.8725570638974508,
+    "cos_own_feed": 0.030811205920245912,
+    "feed_norm": 0.0008140160449935744,
+    "feed_over_own": 0.9388878444830576,
+    "own_norm": 0.00153902107073615,
+    "share_feed_opposes": 0.3611111111111111
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.005174754653126001,
+    "batch_feed_over_own": 1.73430734872818,
+    "cos_own_feed": 0.024567458701009553,
+    "feed_norm": 0.0023716078915943704,
+    "feed_over_own": 6.902412494023641,
+    "own_norm": 0.0012169575978380938,
+    "share_feed_opposes": 0.3333333333333333
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_masked/checkpoint/step-750": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_masked/checkpoint/step-750",
+  "loss_fn": "hungarian_masked",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 140.37740112304687,
+    "norm_output": 131.25736083984376,
+    "norm_token": 0.6232326285489447,
+    "tf_best_unfed_cos": 0.6337139308452606,
+    "tf_copy_cos": 0.7962750017642974,
+    "tf_copy_match": 0.9703125,
+    "tf_top1_fed": 0.9015625,
+    "tf_top1_unfed": 0.0171875
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.9336689412593842,
+    "free_cos_q1_q0": 0.9336689412593842,
+    "free_cos_q2_prev": 0.9843313097953796,
+    "free_cos_q2_q0": 0.9109818279743195,
+    "free_cos_q3_prev": 0.9933178782463074,
+    "free_cos_q3_q0": 0.8842042922973633,
+    "free_cos_q4_prev": 0.9957014679908752,
+    "free_cos_q4_q0": 0.8609357655048371,
+    "free_repeat_cos": 0.9767548859119415,
+    "free_repeat_top1": 0.925,
+    "free_top1_gold": 0.965625,
+    "norm_gold": 140.37740112304687,
+    "norm_output": 115.14310791015625,
+    "norm_token": 0.6232326285489447
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.05698872326562802,
+    "batch_feed_over_own": 2.661867216229439,
+    "cos_own_feed": 0.08168963218728702,
+    "feed_norm": 9.65331769293698e-05,
+    "feed_over_own": 26.273783604303997,
+    "own_norm": 0.00014790312585925372,
+    "share_feed_opposes": 0.05555555555555555
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.021398032704989117,
+    "batch_feed_over_own": 38.88925669590632,
+    "cos_own_feed": 0.06014707684516907,
+    "feed_norm": 0.0003749153111129999,
+    "feed_over_own": 484.0779091517131,
+    "own_norm": 0.00011191768764244141,
+    "share_feed_opposes": 0.08333333333333333
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_masked/checkpoint/step-1000": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_masked/checkpoint/step-1000",
+  "loss_fn": "hungarian_masked",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 127.64296142578125,
+    "norm_output": 110.84184509277344,
+    "norm_token": 0.6234094616565573,
+    "tf_best_unfed_cos": 0.6321052551269531,
+    "tf_copy_cos": 0.7844816386699677,
+    "tf_copy_match": 0.9609375,
+    "tf_top1_fed": 0.921875,
+    "tf_top1_unfed": 0.0171875
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.928145706653595,
+    "free_cos_q1_q0": 0.928145706653595,
+    "free_cos_q2_prev": 0.9800005614757538,
+    "free_cos_q2_q0": 0.9268159329891205,
+    "free_cos_q3_prev": 0.9911708176136017,
+    "free_cos_q3_q0": 0.8987637162208557,
+    "free_cos_q4_prev": 0.9942089855670929,
+    "free_cos_q4_q0": 0.8804272592067719,
+    "free_repeat_cos": 0.973381519317627,
+    "free_repeat_top1": 0.9328125,
+    "free_top1_gold": 0.9875,
+    "norm_gold": 127.64296142578125,
+    "norm_output": 96.87030700683594,
+    "norm_token": 0.6234094616565573
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.014618982095271349,
+    "batch_feed_over_own": 0.8068644991144538,
+    "cos_own_feed": 0.08078110300832325,
+    "feed_norm": 5.814117609285555e-05,
+    "feed_over_own": 197.17348551750183,
+    "own_norm": 0.00020914636843372136,
+    "share_feed_opposes": 0.027777777777777776
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.1112109050154686,
+    "batch_feed_over_own": 4.06563268105189,
+    "cos_own_feed": 0.06948744505643845,
+    "feed_norm": 0.0005539438649672471,
+    "feed_over_own": 247.33453369140625,
+    "own_norm": 0.00016868310717654822,
+    "share_feed_opposes": 0.07291666666666667
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_masked/checkpoint/step-1500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_masked/checkpoint/step-1500",
+  "loss_fn": "hungarian_masked",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 108.76353637695313,
+    "norm_output": 85.87708068847657,
+    "norm_token": 0.6230217464941067,
+    "tf_best_unfed_cos": 0.6218296766281128,
+    "tf_copy_cos": 0.7627046883106232,
+    "tf_copy_match": 0.928125,
+    "tf_top1_fed": 0.88125,
+    "tf_top1_unfed": 0.0328125
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.912734979391098,
+    "free_cos_q1_q0": 0.912734979391098,
+    "free_cos_q2_prev": 0.9637672305107117,
+    "free_cos_q2_q0": 0.9396966695785522,
+    "free_cos_q3_prev": 0.9765354275703431,
+    "free_cos_q3_q0": 0.8883691847324371,
+    "free_cos_q4_prev": 0.9868595421314239,
+    "free_cos_q4_q0": 0.8978847563266754,
+    "free_repeat_cos": 0.9599742889404297,
+    "free_repeat_top1": 0.8984375,
+    "free_top1_gold": 0.9796875,
+    "norm_gold": 108.76353637695313,
+    "norm_output": 79.37015319824219,
+    "norm_token": 0.6230217464941067
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.004891640351464351,
+    "batch_feed_over_own": 1.8447445519268513,
+    "cos_own_feed": 0.050222972200976476,
+    "feed_norm": 0.00013122681942453104,
+    "feed_over_own": 85.77628350257874,
+    "own_norm": 0.00015347271134184362,
+    "share_feed_opposes": 0.16666666666666666
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.046677750535309315,
+    "batch_feed_over_own": 21.18497435251872,
+    "cos_own_feed": 0.050116206208864846,
+    "feed_norm": 0.00048800872658224154,
+    "feed_over_own": 315.5274664560954,
+    "own_norm": 0.0001786980604568574,
+    "share_feed_opposes": 0.16666666666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_hps/checkpoint/step-250": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_hps/checkpoint/step-250",
+  "loss_fn": "hungarian_plus_single",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 169.15157104492187,
+    "norm_output": 121.81436889648438,
+    "norm_token": 0.6229221266257515,
+    "tf_best_unfed_cos": 0.4493562370538712,
+    "tf_copy_cos": 0.7100196778774261,
+    "tf_copy_match": 0.971875,
+    "tf_top1_fed": 0.928125,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6881998360157013,
+    "free_cos_q1_q0": 0.6881998360157013,
+    "free_cos_q2_prev": 0.7687201261520386,
+    "free_cos_q2_q0": 0.6888040542602539,
+    "free_cos_q3_prev": 0.8878492891788483,
+    "free_cos_q3_q0": 0.5176998138427734,
+    "free_cos_q4_prev": 0.9342631936073303,
+    "free_cos_q4_q0": 0.4715502828359604,
+    "free_repeat_cos": 0.8197580933570862,
+    "free_repeat_top1": 0.7328125,
+    "free_top1_gold": 0.9453125,
+    "norm_gold": 169.15157104492187,
+    "norm_output": 139.83255249023438,
+    "norm_token": 0.6229221266257515
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.004785252967849374,
+    "batch_feed_over_own": 0.9215225925048193,
+    "cos_own_feed": -0.032385132999883756,
+    "feed_norm": 0.0004658858330609898,
+    "feed_over_own": 1.000968913237254,
+    "own_norm": 0.000798382330685854,
+    "share_feed_opposes": 0.6666666666666666
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.021144205704331398,
+    "batch_feed_over_own": 2.570952554543813,
+    "cos_own_feed": -0.03645876981317997,
+    "feed_norm": 0.0019211293741439779,
+    "feed_over_own": 4.9564952452977495,
+    "own_norm": 0.0007537955098086968,
+    "share_feed_opposes": 0.7291666666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_hps/checkpoint/step-750": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_hps/checkpoint/step-750",
+  "loss_fn": "hungarian_plus_single",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 122.87094116210938,
+    "norm_output": 70.84852233886718,
+    "norm_token": 0.6227812817614549,
+    "tf_best_unfed_cos": 0.40100217461585996,
+    "tf_copy_cos": 0.7074877560138703,
+    "tf_copy_match": 0.9703125,
+    "tf_top1_fed": 0.9546875,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6651144325733185,
+    "free_cos_q1_q0": 0.6651144325733185,
+    "free_cos_q2_prev": 0.42720062732696534,
+    "free_cos_q2_q0": 0.6668312311172485,
+    "free_cos_q3_prev": 0.7336275696754455,
+    "free_cos_q3_q0": 0.6433810651302337,
+    "free_cos_q4_prev": 0.8921636700630188,
+    "free_cos_q4_q0": 0.6740643680095673,
+    "free_repeat_cos": 0.6795265555381775,
+    "free_repeat_top1": 0.4609375,
+    "free_top1_gold": 0.984375,
+    "norm_gold": 122.87094116210938,
+    "norm_output": 76.25667175292969,
+    "norm_token": 0.6227812817614549
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.029393685205529135,
+    "batch_feed_over_own": 1.0704431533813477,
+    "cos_own_feed": 0.0009084455668926239,
+    "feed_norm": 0.0007580708188470453,
+    "feed_over_own": 1.4957964221636455,
+    "own_norm": 0.0008866253580587605,
+    "share_feed_opposes": 0.4444444444444444
+   },
+   "rate_1": {
+    "batch_cos_own_feed": -0.00043347392541666824,
+    "batch_feed_over_own": 2.277095834414164,
+    "cos_own_feed": -0.0331858042627573,
+    "feed_norm": 0.0024292339415599904,
+    "feed_over_own": 5.019367059071858,
+    "own_norm": 0.0008195072684126595,
+    "share_feed_opposes": 0.7291666666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_hps/checkpoint/step-1000": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_hps/checkpoint/step-1000",
+  "loss_fn": "hungarian_plus_single",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 98.97231262207032,
+    "norm_output": 55.5635498046875,
+    "norm_token": 0.6237391208379922,
+    "tf_best_unfed_cos": 0.3917688339948654,
+    "tf_copy_cos": 0.6809602856636048,
+    "tf_copy_match": 0.9734375,
+    "tf_top1_fed": 0.928125,
+    "tf_top1_unfed": 0.0015625
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6536789059638977,
+    "free_cos_q1_q0": 0.6536789059638977,
+    "free_cos_q2_prev": 0.4494312047958374,
+    "free_cos_q2_q0": 0.6900549292564392,
+    "free_cos_q3_prev": 0.5315105378627777,
+    "free_cos_q3_q0": 0.6583330929279327,
+    "free_cos_q4_prev": 0.46170406341552733,
+    "free_cos_q4_q0": 0.6493653237819672,
+    "free_repeat_cos": 0.5240811824798584,
+    "free_repeat_top1": 0.21875,
+    "free_top1_gold": 0.9484375,
+    "norm_gold": 98.97231262207032,
+    "norm_output": 58.97872985839844,
+    "norm_token": 0.6237391208379922
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.027703171130269766,
+    "batch_feed_over_own": 0.9675113459428152,
+    "cos_own_feed": -0.012353619146678183,
+    "feed_norm": 0.0008351840854932865,
+    "feed_over_own": 1.3303013642628987,
+    "own_norm": 0.0012632881407625973,
+    "share_feed_opposes": 0.5
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.01039048113549749,
+    "batch_feed_over_own": 1.8393597900867462,
+    "cos_own_feed": -0.0029008109122514725,
+    "feed_norm": 0.002447612389611701,
+    "feed_over_own": 3.9921668767929077,
+    "own_norm": 0.0012200066024282326,
+    "share_feed_opposes": 0.5520833333333334
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_fullsamp/checkpoint/step-250": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_fullsamp/checkpoint/step-250",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 150.5455615234375,
+    "norm_output": 155.38472900390624,
+    "norm_token": 0.6235392695134581,
+    "tf_best_unfed_cos": 0.6138908326625824,
+    "tf_copy_cos": 0.7213606774806977,
+    "tf_copy_match": 0.784375,
+    "tf_top1_fed": 0.7296875,
+    "tf_top1_unfed": 0.121875
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.714622300863266,
+    "free_cos_q1_q0": 0.714622300863266,
+    "free_cos_q2_prev": 0.8598690450191497,
+    "free_cos_q2_q0": 0.5146973371505738,
+    "free_cos_q3_prev": 0.8272124111652375,
+    "free_cos_q3_q0": 0.5147525072097778,
+    "free_cos_q4_prev": 0.8087658524513245,
+    "free_cos_q4_q0": 0.5723172903060914,
+    "free_repeat_cos": 0.8026174187660218,
+    "free_repeat_top1": 0.4109375,
+    "free_top1_gold": 0.978125,
+    "norm_gold": 150.5455615234375,
+    "norm_output": 122.15861206054687,
+    "norm_token": 0.6235392695134581
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.02895680838264525,
+    "batch_feed_over_own": 0.9207203537225723,
+    "cos_own_feed": -0.028669597891469795,
+    "feed_norm": 0.0005377456230538277,
+    "feed_over_own": 6.231210072835286,
+    "own_norm": 0.0010383323727486034,
+    "share_feed_opposes": 0.7222222222222222
+   },
+   "rate_1": {
+    "batch_cos_own_feed": -0.02450900198891759,
+    "batch_feed_over_own": 2.5087349017461142,
+    "cos_own_feed": -0.02024392830207944,
+    "feed_norm": 0.001983991862895588,
+    "feed_over_own": 21.328198035558064,
+    "own_norm": 0.0009435604830893377,
+    "share_feed_opposes": 0.6354166666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_fullsamp/checkpoint/step-500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_fullsamp/checkpoint/step-500",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 142.95551635742189,
+    "norm_output": 145.31076293945313,
+    "norm_token": 0.623724051190817,
+    "tf_best_unfed_cos": 0.5896450281143188,
+    "tf_copy_cos": 0.6898164689540863,
+    "tf_copy_match": 0.721875,
+    "tf_top1_fed": 0.665625,
+    "tf_top1_unfed": 0.171875
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6536067247390747,
+    "free_cos_q1_q0": 0.6536067247390747,
+    "free_cos_q2_prev": 0.699529618024826,
+    "free_cos_q2_q0": 0.5483328342437744,
+    "free_cos_q3_prev": 0.7282105326652527,
+    "free_cos_q3_q0": 0.5744882166385651,
+    "free_cos_q4_prev": 0.6897648394107818,
+    "free_cos_q4_q0": 0.5300535976886749,
+    "free_repeat_cos": 0.6927779316902161,
+    "free_repeat_top1": 0.2765625,
+    "free_top1_gold": 0.9484375,
+    "norm_gold": 142.95551635742189,
+    "norm_output": 119.2208251953125,
+    "norm_token": 0.623724051190817
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.01708394568413496,
+    "batch_feed_over_own": 0.5628282080094019,
+    "cos_own_feed": 0.009644208527687523,
+    "feed_norm": 0.0004061726164460803,
+    "feed_over_own": 4.00865896542867,
+    "own_norm": 0.0010250297394425918,
+    "share_feed_opposes": 0.3611111111111111
+   },
+   "rate_1": {
+    "batch_cos_own_feed": -0.023917880995819967,
+    "batch_feed_over_own": 1.0639454821745555,
+    "cos_own_feed": -0.007179241394624114,
+    "feed_norm": 0.0011051274680842955,
+    "feed_over_own": 17.993221084276836,
+    "own_norm": 0.0009432243920552233,
+    "share_feed_opposes": 0.5416666666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_fullsamp/checkpoint/step-750": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl_qampari_fullsamp/checkpoint/step-750",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 141.85737060546876,
+    "norm_output": 146.86375732421874,
+    "norm_token": 0.6228474570662165,
+    "tf_best_unfed_cos": 0.577367079257965,
+    "tf_copy_cos": 0.6656344771385193,
+    "tf_copy_match": 0.7203125,
+    "tf_top1_fed": 0.6171875,
+    "tf_top1_unfed": 0.184375
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6203966259956359,
+    "free_cos_q1_q0": 0.6203966259956359,
+    "free_cos_q2_prev": 0.6793439447879791,
+    "free_cos_q2_q0": 0.5172097325325012,
+    "free_cos_q3_prev": 0.6966209888458252,
+    "free_cos_q3_q0": 0.5723786294460297,
+    "free_cos_q4_prev": 0.682515949010849,
+    "free_cos_q4_q0": 0.5453144192695618,
+    "free_repeat_cos": 0.6697193861007691,
+    "free_repeat_top1": 0.271875,
+    "free_top1_gold": 0.95,
+    "norm_gold": 141.85737060546876,
+    "norm_output": 121.94721069335938,
+    "norm_token": 0.6228474570662165
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.008814620164533457,
+    "batch_feed_over_own": 0.548264724512895,
+    "cos_own_feed": -0.004995339860518773,
+    "feed_norm": 0.0003631989651087982,
+    "feed_over_own": 7.0793836787343025,
+    "own_norm": 0.0010713057417888194,
+    "share_feed_opposes": 0.5555555555555556
+   },
+   "rate_1": {
+    "batch_cos_own_feed": -0.03611387576286992,
+    "batch_feed_over_own": 0.8691603144009908,
+    "cos_own_feed": 0.0009395149924481908,
+    "feed_norm": 0.0008983450146236768,
+    "feed_over_own": 9.004666328430176,
+    "own_norm": 0.0009938189759850502,
+    "share_feed_opposes": 0.4479166666666667
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat25/checkpoint/step-250": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat25/checkpoint/step-250",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 112.914755859375,
+    "norm_output": 73.64252197265625,
+    "norm_token": 0.6232901836851285,
+    "tf_best_unfed_cos": 0.4178905010223389,
+    "tf_copy_cos": 0.707697206735611,
+    "tf_copy_match": 0.965625,
+    "tf_top1_fed": 0.9375,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6924197912216187,
+    "free_cos_q1_q0": 0.6924197912216187,
+    "free_cos_q2_prev": 0.6498529255390167,
+    "free_cos_q2_q0": 0.6726898133754731,
+    "free_cos_q3_prev": 0.8413487553596497,
+    "free_cos_q3_q0": 0.5442774593830109,
+    "free_cos_q4_prev": 0.8589153349399566,
+    "free_cos_q4_q0": 0.6605034053325654,
+    "free_repeat_cos": 0.7606341898441314,
+    "free_repeat_top1": 0.496875,
+    "free_top1_gold": 0.96875,
+    "norm_gold": 112.914755859375,
+    "norm_output": 81.86333374023438,
+    "norm_token": 0.6232901836851285
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.012177711352705956,
+    "batch_feed_over_own": 0.9758652051289877,
+    "cos_own_feed": -0.03137825491527716,
+    "feed_norm": 0.0007620374769127617,
+    "feed_over_own": 0.7462667922178904,
+    "own_norm": 0.001217086527807017,
+    "share_feed_opposes": 0.5833333333333334
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.01577186770737171,
+    "batch_feed_over_own": 2.225436488787333,
+    "cos_own_feed": -0.03185763210058212,
+    "feed_norm": 0.002255495715265473,
+    "feed_over_own": 2.6730441649754844,
+    "own_norm": 0.0010774304876880099,
+    "share_feed_opposes": 0.6145833333333334
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat25/checkpoint/step-500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat25/checkpoint/step-500",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 87.04595275878906,
+    "norm_output": 55.13352966308594,
+    "norm_token": 0.6227721330187506,
+    "tf_best_unfed_cos": 0.40990997552871705,
+    "tf_copy_cos": 0.6860525965690613,
+    "tf_copy_match": 0.95625,
+    "tf_top1_fed": 0.940625,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6546846389770508,
+    "free_cos_q1_q0": 0.6546846389770508,
+    "free_cos_q2_prev": 0.6413401007652283,
+    "free_cos_q2_q0": 0.6591642200946808,
+    "free_cos_q3_prev": 0.660198199748993,
+    "free_cos_q3_q0": 0.5718838751316071,
+    "free_cos_q4_prev": 0.5846902430057526,
+    "free_cos_q4_q0": 0.6468341946601868,
+    "free_repeat_cos": 0.6352283000946045,
+    "free_repeat_top1": 0.1421875,
+    "free_top1_gold": 0.959375,
+    "norm_gold": 87.04595275878906,
+    "norm_output": 68.26566711425781,
+    "norm_token": 0.6227721330187506
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.027805322936425608,
+    "batch_feed_over_own": 0.7429490486780802,
+    "cos_own_feed": -0.03163837786349985,
+    "feed_norm": 0.0005310662042271966,
+    "feed_over_own": 1.61742036541303,
+    "own_norm": 0.0011159800342284143,
+    "share_feed_opposes": 0.6666666666666666
+   },
+   "rate_1": {
+    "batch_cos_own_feed": -0.0006680934069057306,
+    "batch_feed_over_own": 1.5589057008425395,
+    "cos_own_feed": -0.017215522937476635,
+    "feed_norm": 0.0014309243415482342,
+    "feed_over_own": 3.766926884651184,
+    "own_norm": 0.0008453914294174562,
+    "share_feed_opposes": 0.5729166666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat25/checkpoint/step-750": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat25/checkpoint/step-750",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 79.93339294433594,
+    "norm_output": 56.13897705078125,
+    "norm_token": 0.6232510451088195,
+    "tf_best_unfed_cos": 0.5141695350408554,
+    "tf_copy_cos": 0.6478644192218781,
+    "tf_copy_match": 0.76875,
+    "tf_top1_fed": 0.734375,
+    "tf_top1_unfed": 0.146875
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6237718820571899,
+    "free_cos_q1_q0": 0.6237718820571899,
+    "free_cos_q2_prev": 0.6380638480186462,
+    "free_cos_q2_q0": 0.6758671224117279,
+    "free_cos_q3_prev": 0.6303127706050873,
+    "free_cos_q3_q0": 0.5720057904720306,
+    "free_cos_q4_prev": 0.6147058606147766,
+    "free_cos_q4_q0": 0.6249789953231811,
+    "free_repeat_cos": 0.6267135739326477,
+    "free_repeat_top1": 0.121875,
+    "free_top1_gold": 0.978125,
+    "norm_gold": 79.93339294433594,
+    "norm_output": 69.67877136230469,
+    "norm_token": 0.6232510451088195
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.0037419991567730904,
+    "batch_feed_over_own": 0.6746321519215902,
+    "cos_own_feed": -0.0118542466726568,
+    "feed_norm": 0.0004322855578114589,
+    "feed_over_own": 2.5616183082262673,
+    "own_norm": 0.0008722496180174252,
+    "share_feed_opposes": 0.4722222222222222
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.005161471509685119,
+    "batch_feed_over_own": 2.4235783020655313,
+    "cos_own_feed": -0.010634627348432938,
+    "feed_norm": 0.0014101864750652264,
+    "feed_over_own": 17.515043417612713,
+    "own_norm": 0.0008068250511617711,
+    "share_feed_opposes": 0.5416666666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat25/checkpoint/step-2500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat25/checkpoint/step-2500",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 56.475599975585936,
+    "norm_output": 52.305413513183595,
+    "norm_token": 0.6235293152635031,
+    "tf_best_unfed_cos": 0.5322650402784348,
+    "tf_copy_cos": 0.43529256284236906,
+    "tf_copy_match": 0.20625,
+    "tf_top1_fed": 0.1765625,
+    "tf_top1_unfed": 0.4875
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.47901004254817964,
+    "free_cos_q1_q0": 0.47901004254817964,
+    "free_cos_q2_prev": 0.5119670569896698,
+    "free_cos_q2_q0": 0.5074915736913681,
+    "free_cos_q3_prev": 0.4917356729507446,
+    "free_cos_q3_q0": 0.47900318801403047,
+    "free_cos_q4_prev": 0.4847142219543457,
+    "free_cos_q4_q0": 0.4946169674396515,
+    "free_repeat_cos": 0.4918567568063736,
+    "free_repeat_top1": 0.140625,
+    "free_top1_gold": 0.90625,
+    "norm_gold": 56.475599975585936,
+    "norm_output": 58.053238525390626,
+    "norm_token": 0.6235293152635031
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.014524861937388778,
+    "batch_feed_over_own": 3.9041311740875244,
+    "cos_own_feed": 0.0019321256420678562,
+    "feed_norm": 0.0019909331555633494,
+    "feed_over_own": 176.7670701344808,
+    "own_norm": 0.0009524813892009357,
+    "share_feed_opposes": 0.5277777777777778
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.003911484886581699,
+    "batch_feed_over_own": 2.4481285413106284,
+    "cos_own_feed": 0.0006959644767145315,
+    "feed_norm": 0.0026089531602337956,
+    "feed_over_own": 155.23582077026367,
+    "own_norm": 0.0008942042525935298,
+    "share_feed_opposes": 0.5104166666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat50/checkpoint/step-500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat50/checkpoint/step-500",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 88.4371435546875,
+    "norm_output": 56.77871948242188,
+    "norm_token": 0.623195437409157,
+    "tf_best_unfed_cos": 0.4105975478887558,
+    "tf_copy_cos": 0.7228946030139923,
+    "tf_copy_match": 0.9703125,
+    "tf_top1_fed": 0.9546875,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.683151513338089,
+    "free_cos_q1_q0": 0.683151513338089,
+    "free_cos_q2_prev": 0.6542460560798645,
+    "free_cos_q2_q0": 0.7122524499893188,
+    "free_cos_q3_prev": 0.8086287796497345,
+    "free_cos_q3_q0": 0.7033565044403076,
+    "free_cos_q4_prev": 0.8816365301609039,
+    "free_cos_q4_q0": 0.7121816039085388,
+    "free_repeat_cos": 0.7569157242774963,
+    "free_repeat_top1": 0.2875,
+    "free_top1_gold": 0.9734375,
+    "norm_gold": 88.4371435546875,
+    "norm_output": 60.56940063476563,
+    "norm_token": 0.623195437409157
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.001427860891756912,
+    "batch_feed_over_own": 0.8963499764601389,
+    "cos_own_feed": -0.0035892976447939873,
+    "feed_norm": 0.0007982421375345439,
+    "feed_over_own": 0.764597162604332,
+    "own_norm": 0.0013322681964685519,
+    "share_feed_opposes": 0.5277777777777778
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.0037593264132738113,
+    "batch_feed_over_own": 2.307059089342753,
+    "cos_own_feed": -0.00470966228749603,
+    "feed_norm": 0.002980476555724939,
+    "feed_over_own": 3.3125902811686196,
+    "own_norm": 0.0011483050960426529,
+    "share_feed_opposes": 0.5
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat50/checkpoint/step-750": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat50/checkpoint/step-750",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 76.61128051757812,
+    "norm_output": 55.40955078125,
+    "norm_token": 0.6230982512813587,
+    "tf_best_unfed_cos": 0.4165024757385254,
+    "tf_copy_cos": 0.723516994714737,
+    "tf_copy_match": 0.9546875,
+    "tf_top1_fed": 0.9390625,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.7111919522285461,
+    "free_cos_q1_q0": 0.7111919522285461,
+    "free_cos_q2_prev": 0.7121796786785126,
+    "free_cos_q2_q0": 0.7185607790946961,
+    "free_cos_q3_prev": 0.689275723695755,
+    "free_cos_q3_q0": 0.6692485868930816,
+    "free_cos_q4_prev": 0.6453432381153107,
+    "free_cos_q4_q0": 0.6470218420028686,
+    "free_repeat_cos": 0.6894976377487183,
+    "free_repeat_top1": 0.178125,
+    "free_top1_gold": 0.96875,
+    "norm_gold": 76.61128051757812,
+    "norm_output": 58.44979431152344,
+    "norm_token": 0.6230982512813587
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.004107373145719369,
+    "batch_feed_over_own": 1.0926621953646343,
+    "cos_own_feed": -0.010019568933380974,
+    "feed_norm": 0.0008648209914099425,
+    "feed_over_own": 0.9786177476247152,
+    "own_norm": 0.0013273125320362549,
+    "share_feed_opposes": 0.5833333333333334
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.02066766726784408,
+    "batch_feed_over_own": 2.5473844011624656,
+    "cos_own_feed": -0.006378889083862305,
+    "feed_norm": 0.0027239108070110283,
+    "feed_over_own": 4.241044441858928,
+    "own_norm": 0.0010338565431690465,
+    "share_feed_opposes": 0.5625
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat50/checkpoint/step-1000": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat50/checkpoint/step-1000",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 66.97706604003906,
+    "norm_output": 56.28039306640625,
+    "norm_token": 0.623391165173939,
+    "tf_best_unfed_cos": 0.4180446684360504,
+    "tf_copy_cos": 0.7107975125312805,
+    "tf_copy_match": 0.946875,
+    "tf_top1_fed": 0.9359375,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6703039586544037,
+    "free_cos_q1_q0": 0.6703039586544037,
+    "free_cos_q2_prev": 0.6741605222225189,
+    "free_cos_q2_q0": 0.6494642674922944,
+    "free_cos_q3_prev": 0.652885502576828,
+    "free_cos_q3_q0": 0.6336108565330505,
+    "free_cos_q4_prev": 0.6130948185920715,
+    "free_cos_q4_q0": 0.6419170081615448,
+    "free_repeat_cos": 0.6526111960411072,
+    "free_repeat_top1": 0.15,
+    "free_top1_gold": 0.95,
+    "norm_gold": 66.97706604003906,
+    "norm_output": 57.78278137207031,
+    "norm_token": 0.623391165173939
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.007576410425826907,
+    "batch_feed_over_own": 0.8847906738519669,
+    "cos_own_feed": 0.0012495275328142776,
+    "feed_norm": 0.0006419124692911282,
+    "feed_over_own": 1.559001882870992,
+    "own_norm": 0.0011720095838730533,
+    "share_feed_opposes": 0.5833333333333334
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.019330755497018497,
+    "batch_feed_over_own": 1.9648566246032715,
+    "cos_own_feed": 0.0013396740735818942,
+    "feed_norm": 0.0017881925644663472,
+    "feed_over_own": 5.676043788592021,
+    "own_norm": 0.0008793195205119749,
+    "share_feed_opposes": 0.5104166666666666
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat50/checkpoint/step-2500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_sat50/checkpoint/step-2500",
+  "loss_fn": "hungarian",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 48.491976013183596,
+    "norm_output": 45.45365570068359,
+    "norm_token": 0.6236978428292359,
+    "tf_best_unfed_cos": 0.5109354496002197,
+    "tf_copy_cos": 0.5210048198699951,
+    "tf_copy_match": 0.5,
+    "tf_top1_fed": 0.44375,
+    "tf_top1_unfed": 0.3296875
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.5212213873863221,
+    "free_cos_q1_q0": 0.5212213873863221,
+    "free_cos_q2_prev": 0.5599175691604614,
+    "free_cos_q2_q0": 0.5366456925868988,
+    "free_cos_q3_prev": 0.5705452382564544,
+    "free_cos_q3_q0": 0.5522927939891815,
+    "free_cos_q4_prev": 0.5225870847702027,
+    "free_cos_q4_q0": 0.5558607161045075,
+    "free_repeat_cos": 0.5435678243637085,
+    "free_repeat_top1": 0.140625,
+    "free_top1_gold": 0.925,
+    "norm_gold": 48.491976013183596,
+    "norm_output": 48.47110290527344,
+    "norm_token": 0.6236978428292359
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.024220509571023285,
+    "batch_feed_over_own": 2.6855408946673074,
+    "cos_own_feed": -0.0041272855467266506,
+    "feed_norm": 0.002137035073246807,
+    "feed_over_own": 108.061385790507,
+    "own_norm": 0.001221512657745431,
+    "share_feed_opposes": 0.6111111111111112
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.0030487627955153584,
+    "batch_feed_over_own": 2.3632517655690513,
+    "cos_own_feed": -0.0017737620510160923,
+    "feed_norm": 0.0031670537622024617,
+    "feed_over_own": 277.78171888987225,
+    "own_norm": 0.0011662917483287554,
+    "share_feed_opposes": 0.53125
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_hps_w025/checkpoint/step-500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_hps_w025/checkpoint/step-500",
+  "loss_fn": "hungarian_plus_single",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 114.2117431640625,
+    "norm_output": 66.08342834472656,
+    "norm_token": 0.6238677443119518,
+    "tf_best_unfed_cos": 0.391413214802742,
+    "tf_copy_cos": 0.7016051113605499,
+    "tf_copy_match": 0.9828125,
+    "tf_top1_fed": 0.959375,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6913326799869537,
+    "free_cos_q1_q0": 0.6913326799869537,
+    "free_cos_q2_prev": 0.6205565214157105,
+    "free_cos_q2_q0": 0.7070314109325408,
+    "free_cos_q3_prev": 0.9304328382015228,
+    "free_cos_q3_q0": 0.6719046771526337,
+    "free_cos_q4_prev": 0.9574483633041382,
+    "free_cos_q4_q0": 0.6909639000892639,
+    "free_repeat_cos": 0.7999425947666168,
+    "free_repeat_top1": 0.6078125,
+    "free_top1_gold": 0.9796875,
+    "norm_gold": 114.2117431640625,
+    "norm_output": 64.99732604980468,
+    "norm_token": 0.6238677443119518
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.008865578720966974,
+    "batch_feed_over_own": 1.8935881157716115,
+    "cos_own_feed": -0.013107967045572069,
+    "feed_norm": 0.0012049766858884443,
+    "feed_over_own": 0.9980682681004206,
+    "own_norm": 0.0011370385764166713,
+    "share_feed_opposes": 0.5833333333333334
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.038988711001972355,
+    "batch_feed_over_own": 3.1313899755477905,
+    "cos_own_feed": -0.011777012220894298,
+    "feed_norm": 0.00338613404892385,
+    "feed_over_own": 3.855811913808187,
+    "own_norm": 0.0010334984496391069,
+    "share_feed_opposes": 0.5833333333333334
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_hps_w025/checkpoint/step-1000": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_hps_w025/checkpoint/step-1000",
+  "loss_fn": "hungarian_plus_single",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 77.09044860839843,
+    "norm_output": 47.30754852294922,
+    "norm_token": 0.6225907960703038,
+    "tf_best_unfed_cos": 0.39848865270614625,
+    "tf_copy_cos": 0.7113177418708801,
+    "tf_copy_match": 0.975,
+    "tf_top1_fed": 0.9421875,
+    "tf_top1_unfed": 0.0
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6943655431270599,
+    "free_cos_q1_q0": 0.6943655431270599,
+    "free_cos_q2_prev": 0.5712606251239777,
+    "free_cos_q2_q0": 0.717560088634491,
+    "free_cos_q3_prev": 0.7450569152832032,
+    "free_cos_q3_q0": 0.6642406463623047,
+    "free_cos_q4_prev": 0.7246831119060516,
+    "free_cos_q4_q0": 0.688969737291336,
+    "free_repeat_cos": 0.6838415443897248,
+    "free_repeat_top1": 0.278125,
+    "free_top1_gold": 0.9546875,
+    "norm_gold": 77.09044860839843,
+    "norm_output": 49.0135595703125,
+    "norm_token": 0.6225907960703038
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": -0.0010891004155079524,
+    "batch_feed_over_own": 1.0716612537701924,
+    "cos_own_feed": -0.029713716357946396,
+    "feed_norm": 0.001248466830778246,
+    "feed_over_own": 1.056089182694753,
+    "own_norm": 0.001684092644912501,
+    "share_feed_opposes": 0.5833333333333334
+   },
+   "rate_1": {
+    "batch_cos_own_feed": -0.043566303327679634,
+    "batch_feed_over_own": 2.4529452125231423,
+    "cos_own_feed": -0.006133472120078902,
+    "feed_norm": 0.004156697153424223,
+    "feed_over_own": 4.178476452827454,
+    "own_norm": 0.001470955340967824,
+    "share_feed_opposes": 0.53125
+   }
+  }
+ },
+ "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_hps_w025/checkpoint/step-2500": {
+  "label": "/scratch/hc3337/projects/autoregressive/checkpoints/qampari/clean_v3_abl2_qampari_hps_w025/checkpoint/step-2500",
+  "loss_fn": "hungarian_plus_single",
+  "freeze_doc_encoder": false,
+  "d2": {
+   "rate_0": {
+    "norm_gold": 51.64675262451172,
+    "norm_output": 40.18469024658203,
+    "norm_token": 0.6230355863660855,
+    "tf_best_unfed_cos": 0.39682734608650205,
+    "tf_copy_cos": 0.7095833659172058,
+    "tf_copy_match": 0.9453125,
+    "tf_top1_fed": 0.9203125,
+    "tf_top1_unfed": 0.0109375
+   },
+   "rate_1": {
+    "free_cos_q1_prev": 0.6464332461357116,
+    "free_cos_q1_q0": 0.6464332461357116,
+    "free_cos_q2_prev": 0.5325225055217743,
+    "free_cos_q2_q0": 0.665175861120224,
+    "free_cos_q3_prev": 0.5687698185443878,
+    "free_cos_q3_q0": 0.6740030646324158,
+    "free_cos_q4_prev": 0.5842556357383728,
+    "free_cos_q4_q0": 0.6594386875629425,
+    "free_repeat_cos": 0.5829953014850616,
+    "free_repeat_top1": 0.15,
+    "free_top1_gold": 0.9296875,
+    "norm_gold": 51.64675262451172,
+    "norm_output": 42.435375366210934,
+    "norm_token": 0.6230355863660855
+   }
+  },
+  "d3": {
+   "rate_0.5": {
+    "batch_cos_own_feed": 0.04954387239801387,
+    "batch_feed_over_own": 1.1062627534071605,
+    "cos_own_feed": 0.020767818722460005,
+    "feed_norm": 0.0014380515397836764,
+    "feed_over_own": 7.214923600355784,
+    "own_norm": 0.0020933302973086634,
+    "share_feed_opposes": 0.4166666666666667
+   },
+   "rate_1": {
+    "batch_cos_own_feed": 0.055103856759766735,
+    "batch_feed_over_own": 1.8843292196591694,
+    "cos_own_feed": 0.008039812208153307,
+    "feed_norm": 0.003544870725211998,
+    "feed_over_own": 6.544255614280701,
+    "own_norm": 0.001798753646047165,
+    "share_feed_opposes": 0.46875
+   }
+  }
+ }
+}

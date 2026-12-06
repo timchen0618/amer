@@ -1,0 +1,187 @@
+srun: job 19599751 queued and waiting for resources
+srun: job 19599751 has been allocated resources
+runs ['A_single', 'C_multi', 'C_single', 'hps_w010', 'hps_w025', 'masked_div05', 'masked_div2', 'multi_lr3e-5', 'sat25', 'sat50', 'single_lr3e-5', 'fullsamp', 'hps', 'masked', 'multi', 'single']
+DEV n 500 gold counts [(5, 193), (6, 116), (7, 98), (8, 82), (9, 2), (10, 2), (11, 1), (14, 1), (15, 2), (16, 1), (20, 1), (23, 1)]
+TRAIN n 25869 gold counts [(1, 271), (2, 317), (3, 348), (4, 802), (5, 9824), (6, 6265), (7, 4308), (8, 3734)]
+dev #queries with k>j: {0: 500, 1: 500, 2: 500, 3: 500, 4: 500, 5: 307, 6: 191, 7: 93, 8: 11, 9: 9, 10: 7, 11: 6, 12: 6, 13: 6, 14: 5, 15: 3, 16: 2, 17: 2, 18: 2, 19: 2, 20: 1, 21: 1, 22: 1, 23: 0, 24: 0}
+C_multi final raw [88.8, 89.6, 88.6, 87.8, 87.4, 53.6, 33.2, 16.2, 2.2, 1.8]
+C_multi final cond [88.8, 89.6, 88.6, 87.8, 87.4, 87.3, 86.9, 87.1, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+C_multi final align [0.274, 0.274, 0.261, 0.256, 0.248, 0.255, 0.249, 0.254, 0.263, 0.267, 0.247, 0.242, 0.228, 0.217]
+hps_w010 final raw [91.8, 88.4, 89.0, 89.8, 90.4, 55.8, 34.6, 17.6, 2.2, 1.8]
+hps_w010 final cond [91.8, 88.4, 89.0, 89.8, 90.4, 90.9, 90.6, 94.6, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+hps_w010 final align [0.626, 0.618, 0.648, 0.64, 0.636, 0.607, 0.569, 0.56, 0.473, 0.547, 0.503, 0.492, 0.509, 0.501]
+hps_w025 final raw [92.2, 88.8, 90.0, 90.2, 88.8, 55.8, 35.0, 17.4, 2.2, 1.8]
+hps_w025 final cond [92.2, 88.8, 90.0, 90.2, 88.8, 90.9, 91.6, 93.5, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+hps_w025 final align [0.643, 0.577, 0.619, 0.643, 0.623, 0.575, 0.57, 0.576, 0.493, 0.519, 0.458, 0.474, 0.504, 0.503]
+masked_div05 final raw [92.0, 92.6, 92.4, 92.8, 92.6, 57.0, 35.4, 17.4, 2.2, 1.8]
+masked_div05 final cond [92.0, 92.6, 92.4, 92.8, 92.6, 92.8, 92.7, 93.5, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+masked_div05 final align [0.577, 0.554, 0.598, 0.581, 0.583, 0.556, 0.583, 0.565, 0.593, 0.585, 0.506, 0.547, 0.555, 0.538]
+masked_div2 final raw [91.4, 92.6, 92.0, 92.2, 92.2, 57.0, 35.6, 17.6, 2.2, 1.8]
+masked_div2 final cond [91.4, 92.6, 92.0, 92.2, 92.2, 92.8, 93.2, 94.6, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+masked_div2 final align [0.572, 0.555, 0.572, 0.571, 0.568, 0.57, 0.528, 0.505, 0.51, 0.545, 0.528, 0.506, 0.61, 0.498]
+multi_lr3e-5 final raw [89.8, 86.2, 86.4, 85.2, 85.6, 55.4, 34.0, 16.8, 2.2, 1.8]
+multi_lr3e-5 final cond [89.8, 86.2, 86.4, 85.2, 85.6, 90.2, 89.0, 90.3, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+multi_lr3e-5 final align [0.597, 0.611, 0.603, 0.623, 0.628, 0.578, 0.538, 0.532, 0.485, 0.515, 0.48, 0.495, 0.421, 0.482]
+sat25 final raw [87.8, 85.4, 85.0, 84.8, 85.4, 53.8, 32.4, 17.0, 2.2, 1.8]
+sat25 final cond [87.8, 85.4, 85.0, 84.8, 85.4, 87.6, 84.8, 91.4, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+sat25 final align [0.624, 0.596, 0.629, 0.639, 0.606, 0.598, 0.551, 0.524, 0.443, 0.362, 0.381, 0.219, 0.39, 0.295]
+sat50 final raw [87.6, 86.4, 87.6, 87.6, 85.2, 54.8, 33.4, 17.0, 2.2, 1.8]
+sat50 final cond [87.6, 86.4, 87.6, 87.6, 85.2, 89.3, 87.4, 91.4, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+sat50 final align [0.632, 0.631, 0.654, 0.645, 0.623, 0.618, 0.553, 0.59, 0.452, 0.514, 0.549, 0.473, 0.465, 0.498]
+fullsamp final raw [90.2, 89.2, 85.6, 83.8, 86.0, 52.6, 33.2, 16.6, 2.2, 1.8]
+fullsamp final cond [90.2, 89.2, 85.6, 83.8, 86.0, 85.7, 86.9, 89.2, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+fullsamp final align [0.55, 0.608, 0.594, 0.604, 0.559, 0.557, 0.496, 0.439, 0.328, 0.327, 0.227, 0.196, 0.188, 0.18]
+hps final raw [92.6, 89.6, 88.6, 89.4, 88.8, 56.2, 35.2, 17.4, 2.2, 1.8]
+hps final cond [92.6, 89.6, 88.6, 89.4, 88.8, 91.5, 92.1, 93.5, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+hps final align [0.657, 0.512, 0.603, 0.617, 0.609, 0.57, 0.553, 0.557, 0.43, 0.462, 0.458, 0.485, 0.425, 0.46]
+masked final raw [92.8, 92.8, 92.6, 92.6, 92.4, 57.0, 35.6, 17.6, 2.2, 1.8]
+masked final cond [92.8, 92.8, 92.6, 92.6, 92.4, 92.8, 93.2, 94.6, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+masked final align [0.655, 0.636, 0.658, 0.624, 0.615, 0.603, 0.591, 0.559, 0.467, 0.539, 0.502, 0.485, 0.475, 0.471]
+multi final raw [91.4, 89.2, 89.2, 89.0, 90.0, 56.0, 34.8, 17.4, 2.2, 1.8]
+multi final cond [91.4, 89.2, 89.2, 89.0, 90.0, 91.2, 91.1, 93.5, 100.0, 100.0, 100.0, 100.0, 100.0, 100.0]
+multi final align [0.612, 0.612, 0.624, 0.625, 0.58, 0.596, 0.553, 0.561, 0.479, 0.516, 0.524, 0.496, 0.472, 0.538]
+step0 (pretrain) raw [89.6, 82.8, 71.0, 58.2, 45.6, 24.6, 15.2, 5.0, 1.2, 1.2, 0.8, 0.6]
+step0 cond [89.6, 82.8, 71.0, 58.2, 45.6, 40.1, 39.8, 26.9, 54.5, 66.7, 57.1, 50.0]
+step0 align [0.725, 0.748, 0.709, 0.679, 0.659, 0.644, 0.624, 0.61, 0.597, 0.568, 0.518, 0.51]
+C_multi train steps 25 - 100 align [0.36, 0.603, 0.595, 0.596, 0.598, 0.605, 0.597, 0.586] teacher [0.354, 0.449, 0.443, 0.445, 0.447, 0.457, 0.45, 0.44]
+C_multi train steps 2325 - 2500 align [0.331, 0.325, 0.314, 0.309, 0.305, 0.3, 0.296, 0.29] teacher [0.284, 0.295, 0.288, 0.285, 0.279, 0.275, 0.271, 0.268]
+C_multi frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+hps_w010 train steps 25 - 100 align [0.57, 0.765, 0.761, 0.76, 0.76, 0.756, 0.756, 0.756] teacher [0.564, 0.543, 0.542, 0.544, 0.544, 0.545, 0.544, 0.542]
+hps_w010 train steps 2325 - 2500 align [0.715, 0.715, 0.738, 0.734, 0.719, 0.672, 0.658, 0.636] teacher [0.596, 0.532, 0.539, 0.533, 0.533, 0.513, 0.512, 0.508]
+hps_w010 frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+hps_w025 train steps 25 - 100 align [0.588, 0.76, 0.756, 0.754, 0.754, 0.751, 0.751, 0.751] teacher [0.58, 0.55, 0.55, 0.551, 0.551, 0.552, 0.55, 0.549]
+hps_w025 train steps 2325 - 2500 align [0.734, 0.681, 0.727, 0.737, 0.719, 0.663, 0.659, 0.646] teacher [0.625, 0.504, 0.53, 0.531, 0.529, 0.509, 0.512, 0.521]
+hps_w025 frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+masked_div05 train steps 25 - 100 align [0.618, 0.768, 0.766, 0.764, 0.763, 0.76, 0.76, 0.76] teacher [0.605, 0.593, 0.592, 0.593, 0.594, 0.595, 0.592, 0.593]
+masked_div05 train steps 2325 - 2500 align [0.696, 0.67, 0.714, 0.686, 0.697, 0.67, 0.684, 0.675] teacher [0.624, 0.643, 0.643, 0.647, 0.662, 0.639, 0.654, 0.643]
+masked_div05 frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+masked_div2 train steps 25 - 100 align [0.611, 0.751, 0.75, 0.749, 0.749, 0.747, 0.747, 0.748] teacher [0.598, 0.571, 0.57, 0.572, 0.573, 0.575, 0.572, 0.575]
+masked_div2 train steps 2325 - 2500 align [0.695, 0.662, 0.694, 0.677, 0.682, 0.667, 0.659, 0.637] teacher [0.63, 0.636, 0.632, 0.64, 0.643, 0.629, 0.629, 0.604]
+masked_div2 frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+multi_lr3e-5 train steps 25 - 100 align [0.533, 0.763, 0.761, 0.761, 0.76, 0.755, 0.755, 0.759] teacher [0.529, 0.497, 0.496, 0.497, 0.499, 0.494, 0.491, 0.502]
+multi_lr3e-5 train steps 2325 - 2500 align [0.71, 0.737, 0.748, 0.767, 0.761, 0.697, 0.638, 0.625] teacher [0.534, 0.521, 0.528, 0.532, 0.536, 0.515, 0.493, 0.513]
+multi_lr3e-5 frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+sat25 train steps 25 - 100 align [0.56, 0.755, 0.754, 0.748, 0.749, 0.748, 0.745, 0.741] teacher [0.551, 0.565, 0.563, 0.562, 0.562, 0.564, 0.561, 0.56]
+sat25 train steps 2325 - 2500 align [0.82, 0.819, 0.825, 0.831, 0.826, 0.809, 0.788, 0.768] teacher [0.496, 0.49, 0.497, 0.496, 0.498, 0.477, 0.458, 0.445]
+sat25 frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+sat50 train steps 25 - 100 align [0.553, 0.766, 0.764, 0.761, 0.761, 0.758, 0.759, 0.756] teacher [0.546, 0.551, 0.549, 0.55, 0.55, 0.552, 0.549, 0.548]
+sat50 train steps 2325 - 2500 align [0.794, 0.805, 0.821, 0.818, 0.811, 0.799, 0.769, 0.781] teacher [0.508, 0.507, 0.517, 0.505, 0.5, 0.488, 0.458, 0.463]
+sat50 frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+fullsamp train steps 25 - 100 align [0.627, 0.653, 0.625, 0.594, 0.566, 0.538, 0.517, 0.494] teacher [0.591, 0.63, 0.613, 0.582, 0.557, 0.528, 0.512, 0.495]
+fullsamp train steps 2325 - 2500 align [0.754, 0.795, 0.825, 0.825, 0.806, 0.774, 0.689, 0.657] teacher [0.395, 0.457, 0.461, 0.483, 0.457, 0.417, 0.396, 0.391]
+fullsamp frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+hps train steps 25 - 100 align [0.606, 0.752, 0.748, 0.746, 0.746, 0.743, 0.743, 0.743] teacher [0.596, 0.563, 0.562, 0.563, 0.564, 0.564, 0.562, 0.561]
+hps train steps 2325 - 2500 align [0.737, 0.63, 0.711, 0.716, 0.708, 0.66, 0.625, 0.64] teacher [0.657, 0.469, 0.527, 0.517, 0.521, 0.504, 0.49, 0.514]
+hps frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+masked train steps 25 - 100 align [0.622, 0.785, 0.782, 0.78, 0.778, 0.776, 0.774, 0.774] teacher [0.611, 0.618, 0.618, 0.617, 0.618, 0.618, 0.614, 0.614]
+masked train steps 2325 - 2500 align [0.761, 0.736, 0.757, 0.732, 0.735, 0.717, 0.714, 0.697] teacher [0.726, 0.72, 0.733, 0.713, 0.716, 0.7, 0.7, 0.685]
+masked frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+multi train steps 25 - 100 align [0.548, 0.77, 0.768, 0.767, 0.766, 0.764, 0.763, 0.761] teacher [0.542, 0.539, 0.539, 0.54, 0.54, 0.542, 0.541, 0.54]
+multi train steps 2325 - 2500 align [0.682, 0.685, 0.716, 0.723, 0.679, 0.664, 0.635, 0.631] teacher [0.52, 0.504, 0.516, 0.513, 0.506, 0.498, 0.491, 0.499]
+multi frac of log rows having step_j: {0: 1.0, 1: 1.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 1.0}
+hps loss_multi first/last 1.512 0.548 loss_single 1.697 0.094 acc_single 66.63 97.33 corr(dmulti,dsingle) 0.986 corr(multi,single) 0.857 corr(multi, sr) -0.064
+hps_w025 loss_multi first/last 1.46 0.481 loss_single 1.766 0.152 acc_single 65.14 96.03 corr(dmulti,dsingle) 0.981 corr(multi,single) 0.853 corr(multi, sr) -0.155
+hps_w010 loss_multi first/last 1.441 0.497 loss_single 1.877 0.294 acc_single 63.06 92.6 corr(dmulti,dsingle) 0.973 corr(multi,single) 0.835 corr(multi, sr) -0.041
+multi loss first/last 1.438 0.506 min 0.465 acc None acc_strict None
+fullsamp loss first/last 2.982 0.043 min 0.038 acc None acc_strict None
+multi_lr3e-5 loss first/last 1.063 0.365 min 0.33 acc None acc_strict None
+sat25 loss first/last 1.577 0.033 min 0.03 acc None acc_strict None
+sat50 loss first/last 1.485 0.059 min 0.055 acc None acc_strict None
+C_multi loss first/last 2.218 2.255 min 0.938 acc None acc_strict None
+masked loss first/last 1.163 0.038 min 0.032 acc 99.47 acc_strict 98.81
+masked_div05 loss first/last 1.191 0.047 min 0.042 acc 99.46 acc_strict 98.98
+masked_div2 loss first/last 1.249 0.051 min 0.047 acc 99.46 acc_strict 98.96
+single loss first/last 0.881 0.035 acc last 98.91
+single_lr3e-5 loss first/last 0.632 0.034 acc last 98.91
+C_single loss first/last 1.845 0.778 acc last 93.16
+A_single loss first/last 1.891 0.784 acc last 93.12
+masked_div05 div_penalty {'count': 100.0, 'mean': 0.0233, 'std': 0.0092, 'min': 0.0137, '25%': 0.0181, '50%': 0.0227, '75%': 0.0265, 'max': 0.0819} frac<1e-3 0.0 first4 [0.0724, 0.0819, 0.0292, 0.0227] last4 [0.0146, 0.014, 0.0153, 0.0162] weighted share of loss (last) 0.161
+masked_div2 div_penalty {'count': 100.0, 'mean': 0.0083, 'std': 0.009, 'min': 0.0035, '25%': 0.0049, '50%': 0.0068, '75%': 0.0096, 'max': 0.072} frac<1e-3 0.0 first4 [0.072, 0.0654, 0.0097, 0.0079] last4 [0.0039, 0.0037, 0.0037, 0.004] weighted share of loss (last) 0.15
+
+GEOMETRY final (train mean last 4 logs | eval final | eval step0)
+C_multi {'query_pair_cos': (0.856, 0.857, 0.833), 'gold_pair_cos': (0.849, 0.851, 0.851), 'align_margin': (-0.004, -0.019, -0.008), 'gold_neg_cos': (0.741, 0.74, 0.74), 'align_cos': (0.313, 0.259, 0.69)} eval_pairwise 0.859 same_top1 27.8 repeat 79.3 eval_acc 88.8 step0acc 88.8
+hps_w010 {'query_pair_cos': (0.641, 0.641, 0.833), 'gold_pair_cos': (0.533, 0.535, 0.851), 'align_margin': (0.109, 0.043, -0.008), 'gold_neg_cos': (0.021, 0.027, 0.74), 'align_cos': (0.716, 0.623, 0.69)} eval_pairwise 0.649 same_top1 1.4 repeat 32.9 eval_acc 91.8 step0acc 91.8
+hps_w025 {'query_pair_cos': (0.608, 0.608, 0.833), 'gold_pair_cos': (0.541, 0.527, 0.851), 'align_margin': (0.111, 0.042, -0.008), 'gold_neg_cos': (0.019, 0.025, 0.74), 'align_cos': (0.711, 0.609, 0.69)} eval_pairwise 0.618 same_top1 1.4 repeat 33.3 eval_acc 92.2 step0acc 92.2
+masked_div05 {'query_pair_cos': (0.622, 0.618, 0.833), 'gold_pair_cos': (0.773, 0.664, 0.851), 'align_margin': (-0.007, -0.051, -0.008), 'gold_neg_cos': (0.017, 0.025, 0.74), 'align_cos': (0.689, 0.574, 0.69)} eval_pairwise 0.638 same_top1 19.4 repeat 73.3 eval_acc 92.0 step0acc 92.0
+masked_div2 {'query_pair_cos': (0.559, 0.549, 0.833), 'gold_pair_cos': (0.797, 0.677, 0.851), 'align_margin': (-0.003, -0.05, -0.008), 'gold_neg_cos': (0.014, 0.023, 0.74), 'align_cos': (0.68, 0.562, 0.69)} eval_pairwise 0.564 same_top1 18.4 repeat 70.5 eval_acc 91.4 step0acc 91.4
+multi_lr3e-5 {'query_pair_cos': (0.598, 0.594, 0.833), 'gold_pair_cos': (0.51, 0.515, 0.851), 'align_margin': (0.145, 0.051, -0.008), 'gold_neg_cos': (0.026, 0.034, 0.74), 'align_cos': (0.736, 0.6, 0.69)} eval_pairwise 0.606 same_top1 0.8 repeat 27.6 eval_acc 89.8 step0acc 89.8
+sat25 {'query_pair_cos': (0.509, 0.505, 0.833), 'gold_pair_cos': (0.42, 0.47, 0.851), 'align_margin': (0.313, 0.074, -0.008), 'gold_neg_cos': (0.011, 0.016, 0.74), 'align_cos': (0.82, 0.607, 0.69)} eval_pairwise 0.512 same_top1 0.8 repeat 28.0 eval_acc 87.8 step0acc 87.8
+sat50 {'query_pair_cos': (0.55, 0.547, 0.833), 'gold_pair_cos': (0.442, 0.495, 0.851), 'align_margin': (0.265, 0.063, -0.008), 'gold_neg_cos': (0.015, 0.018, 0.74), 'align_cos': (0.806, 0.626, 0.69)} eval_pairwise 0.552 same_top1 0.8 repeat 29.0 eval_acc 87.6 step0acc 87.6
+fullsamp {'query_pair_cos': (0.447, 0.447, 0.833), 'gold_pair_cos': (0.374, 0.475, 0.851), 'align_margin': (0.301, 0.059, -0.008), 'gold_neg_cos': (0.008, 0.013, 0.74), 'align_cos': (0.789, 0.567, 0.69)} eval_pairwise 0.461 same_top1 0.8 repeat 30.4 eval_acc 90.2 step0acc 90.2
+hps {'query_pair_cos': (0.57, 0.567, 0.833), 'gold_pair_cos': (0.561, 0.528, 0.851), 'align_margin': (0.095, 0.032, -0.008), 'gold_neg_cos': (0.014, 0.017, 0.74), 'align_cos': (0.693, 0.59, 0.69)} eval_pairwise 0.578 same_top1 2.0 repeat 37.5 eval_acc 92.6 step0acc 92.6
+masked {'query_pair_cos': (0.926, 0.928, 0.833), 'gold_pair_cos': (0.73, 0.645, 0.851), 'align_margin': (-0.034, -0.073, -0.008), 'gold_neg_cos': (0.019, 0.027, 0.74), 'align_cos': (0.739, 0.627, 0.69)} eval_pairwise 0.929 same_top1 48.4 repeat 88.3 eval_acc 92.8 step0acc 92.8
+multi {'query_pair_cos': (0.615, 0.615, 0.833), 'gold_pair_cos': (0.49, 0.504, 0.851), 'align_margin': (0.108, 0.042, -0.008), 'gold_neg_cos': (0.017, 0.018, 0.74), 'align_cos': (0.69, 0.602, 0.69)} eval_pairwise 0.628 same_top1 1.2 repeat 32.0 eval_acc 91.4 step0acc 91.4
+multi corr(query_pair_cos, sr) after 250: 0.977 train qq @sr<.2: 0.49 @sr>.8: 0.598
+masked corr(query_pair_cos, sr) after 250: 0.979 train qq @sr<.2: 0.74 @sr>.8: 0.913
+hps corr(query_pair_cos, sr) after 250: 0.755 train qq @sr<.2: 0.541 @sr>.8: 0.554
+hps_w010 corr(query_pair_cos, sr) after 250: 0.973 train qq @sr<.2: 0.5 @sr>.8: 0.623
+fullsamp corr(query_pair_cos, sr) after 250: const sr train qq @sr<.2: nan @sr>.8: 0.545
+sat25 corr(query_pair_cos, sr) after 250: 0.162 train qq @sr<.2: 0.663 @sr>.8: 0.568
+sat50 corr(query_pair_cos, sr) after 250: 0.854 train qq @sr<.2: 0.577 @sr>.8: 0.58
+multi_lr3e-5 corr(query_pair_cos, sr) after 250: 0.979 train qq @sr<.2: 0.464 @sr>.8: 0.59
+C_multi corr(query_pair_cos, sr) after 250: 0.999 train qq @sr<.2: 0.492 @sr>.8: 0.815
+
+SANITY
+A_single ['eval_gold_neg_cos:const=0.7396993942260742']
+   eval_acc vs step_0_acc identical? n/a  eval align_cos range 0.309 0.704  pairwise-vs-qq diff 
+   train acc last [92.8, 93.28, 94.04, 92.92]  max 94.04000091552734
+C_multi ['eval_gold_pair_cos_min:const=0.8163490390777588', 'eval_step_19_acc:const=0.4', 'eval_gold_cohesion:const=0.1112755550146103', 'eval_step_17_acc:const=0.4', 'eval_step_16_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_15_acc:const=0.6', 'eval_step_18_acc:const=0.4', 'eval_gold_pair_cos:const=0.8513450993299484', 'eval_gold_neg_cos:const=0.7400695506334305']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.194 0.69  pairwise-vs-qq diff 0.0209
+   train pairwise vs query_pair diff max 0.0
+C_single ['eval_gold_neg_cos:const=0.7396993942260742']
+   eval_acc vs step_0_acc identical? n/a  eval align_cos range 0.258 0.704  pairwise-vs-qq diff 
+   train acc last [93.08, 93.24, 94.2, 92.64]  max 94.1999969482422
+hps_w010 ['eval_step_17_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_16_acc:const=0.4', 'eval_step_15_acc:const=0.6', 'eval_step_18_acc:const=0.4', 'eval_step_19_acc:const=0.4']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.421 0.69  pairwise-vs-qq diff 0.0134
+   train pairwise vs query_pair diff max 0.0
+hps_w025 ['eval_step_15_acc:const=0.6', 'eval_step_18_acc:const=0.4', 'eval_step_19_acc:const=0.4', 'eval_step_17_acc:const=0.4', 'eval_step_16_acc:const=0.4']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.394 0.69  pairwise-vs-qq diff 0.0218
+   train pairwise vs query_pair diff max 0.0
+masked_div05 ['eval_step_15_acc:const=0.6', 'eval_step_19_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_17_acc:const=0.4', 'eval_step_16_acc:const=0.4', 'eval_step_18_acc:const=0.4']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.506 0.69  pairwise-vs-qq diff 0.0203
+   train pairwise vs query_pair diff max 0.0
+   train acc last [99.48, 99.47, 99.77, 99.23]  max 99.77047729492188
+masked_div2 ['eval_step_18_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_17_acc:const=0.4', 'eval_step_16_acc:const=0.4', 'eval_step_15_acc:const=0.6', 'eval_step_19_acc:const=0.4']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.464 0.69  pairwise-vs-qq diff 0.0176
+   train pairwise vs query_pair diff max 0.0
+   train acc last [99.48, 99.5, 99.74, 99.33]  max 99.73518371582033
+multi_lr3e-5 ['eval_step_15_acc:const=0.6', 'eval_step_18_acc:const=0.4', 'eval_step_17_acc:const=0.4', 'eval_step_19_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_16_acc:const=0.4']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.48 0.69  pairwise-vs-qq diff 0.0139
+   train pairwise vs query_pair diff max 0.0
+sat25 ['eval_step_19_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_17_acc:const=0.4', 'eval_step_18_acc:const=0.4', 'eval_step_15_acc:const=0.6', 'eval_step_16_acc:const=0.4']
+   sr first/last 0.0208 1.0
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.51 0.69  pairwise-vs-qq diff 0.0194
+   train pairwise vs query_pair diff max 0.0
+sat50 ['eval_step_18_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_16_acc:const=0.4', 'eval_step_15_acc:const=0.6', 'eval_step_17_acc:const=0.4', 'eval_step_19_acc:const=0.4']
+   sr first/last 0.0104 1.0
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.467 0.69  pairwise-vs-qq diff 0.0138
+   train pairwise vs query_pair diff max 0.0
+single_lr3e-5 []
+   eval_acc vs step_0_acc identical? n/a  eval align_cos range 0.616 0.704  pairwise-vs-qq diff 
+   train acc last [99.0, 99.12, 99.2, 98.92]  max 99.1999969482422
+fullsamp ['eval_step_19_acc:const=0.4', 'eval_step_17_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_18_acc:const=0.4', 'eval_step_15_acc:const=0.6', 'eval_step_16_acc:const=0.4', 'train/sampling_rate:const=1.0']
+   sr first/last 1.0 1.0
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.567 0.69  pairwise-vs-qq diff 0.0131
+   train pairwise vs query_pair diff max 0.0
+hps ['eval_step_15_acc:const=0.6', 'eval_step_16_acc:const=0.4', 'eval_step_17_acc:const=0.4', 'eval_step_22_acc:const=0.2', 'eval_step_19_acc:const=0.4', 'eval_step_18_acc:const=0.4']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.378 0.69  pairwise-vs-qq diff 0.023
+   train pairwise vs query_pair diff max 0.0
+masked ['eval_step_16_acc:const=0.4', 'eval_step_17_acc:const=0.4', 'eval_step_15_acc:const=0.6', 'eval_step_18_acc:const=0.4', 'eval_step_19_acc:const=0.4', 'eval_step_22_acc:const=0.2']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.532 0.69  pairwise-vs-qq diff 0.0121
+   train pairwise vs query_pair diff max 0.0
+   train acc last [99.44, 99.45, 99.77, 99.34]  max 99.77142333984376
+multi ['eval_step_17_acc:const=0.4', 'eval_step_19_acc:const=0.4', 'eval_step_15_acc:const=0.6', 'eval_step_22_acc:const=0.2', 'eval_step_16_acc:const=0.4', 'eval_step_18_acc:const=0.4']
+   sr first/last 0.0052 0.9952
+   eval_acc vs step_0_acc identical? 0.0  eval align_cos range 0.449 0.69  pairwise-vs-qq diff 0.0145
+   train pairwise vs query_pair diff max 0.0
+single []
+   eval_acc vs step_0_acc identical? n/a  eval align_cos range 0.616 0.704  pairwise-vs-qq diff 
+   train acc last [98.76, 99.16, 99.04, 98.76]  max 99.16000366210938
