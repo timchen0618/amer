@@ -1,6 +1,6 @@
 # JF: joint document-encoder runs on F's recipe (interim, 2026-11-23)
 
-Status (2026-12-01): waves 1 and 2 done; wave 3 (seeds 1 and 2 of the joint pair) trained, being scored (8 of 16 evaluations in). Earlier joint runs
+Status (2026-12-09): waves 1, 2 and 3 done (wave 3 = seeds 1 and 2 of the joint pair; see "Seeds"). Nothing running. Earlier joint runs
 (old recipe) are recorded in `reports/joint_doc_encoder_runs_2026-11-20.md`. Code: main `0249530` (`training/inf_retriever/tools/jf/`).
 
 ## Setup
@@ -41,6 +41,8 @@ All runs use F's S0 recipe, with gradient clipping added.
 Every run makes 20,000 optimizer steps over 10,000 training steps: two clipped updates per step.
 
 ## Headline: test at the step with the lowest dev loss
+
+Seed 0 only; the joint pair's 3-seed means are in "Seeds" below (joint single 44.07 ± 2.78, joint multi 29.76 ± 1.51).
 
 | Run | Doc encoder | Step | Dev | Test | Reference (test) |
 |---|---|---|---|---|---|
@@ -130,6 +132,35 @@ Why the remaining cells are empty:
 
 For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.17, 38.42 on test. Adding embeddings never helps.
 
+## Seeds (joint pair, seeds 0 / 1 / 2)
+
+Test MRecall@100 (low-sim in brackets). Mean ± sample standard deviation over the 3 seeds. CSV: `reports/jf_lowsim/rescore_jf_seeds_2026-12-09.csv`.
+
+| Run | Step | Seed 0 | Seed 1 | Seed 2 | Mean ± sd (test) | Mean (low-sim) |
+|---|---|---|---|---|---|---|
+| Joint single | selected (1000 / 1000 / 3000) | 47.27 (38.98) | 42.37 (35.03) | 42.56 (34.46) | **44.07 ± 2.78** | **36.16** |
+| Joint single | 5000 | 43.50 (32.77) | 42.00 (36.72) | 44.44 (35.59) | 43.31 ± 1.23 | 35.03 |
+| Joint single | 10000 | 42.37 (32.77) | 43.13 (36.16) | 43.13 (35.59) | 42.88 | 34.84 |
+| Joint multi | selected (7000 in all seeds) | 29.76 (25.42) | 31.26 (29.94) | 28.25 (23.73) | 29.76 ± 1.51 | 26.36 |
+| Joint multi | 5000 | 38.42 (32.77) | 39.74 (32.20) | 35.59 (32.20) | 37.92 ± 2.12 | 32.39 |
+| Joint multi | 6000 | · | 37.66 (32.20) | 35.03 (30.51) | — | — |
+| Joint multi | 10000 | 21.85 (22.03) | 24.67 (25.99) | 21.47 (19.77) | 22.66 | 22.60 |
+
+Other evaluated steps: joint single seed 1 step 2000 41.62 (29.94); seed 2 step 2000 46.14 (37.85).
+
+Joint multi, each query embedding alone (test; embedding 1 … 5):
+
+| Step | Seed 1 | Seed 2 |
+|---|---|---|
+| 5000 | 38.61 / 14.31 / 8.85 / 6.78 / 5.65 | 37.66 / 14.12 / 7.53 / 3.20 / 6.78 |
+| 6000 | 36.91 / 14.12 / 8.85 / 8.85 / 5.46 | 35.78 / 8.29 / 4.33 / 2.26 / 5.65 |
+| 7000 | 29.38 / 0.19 / 1.13 / 0.38 / 0.00 | 28.81 / 0.19 / 0.19 / 0.38 / 1.13 |
+| 10000 | 29.94 / 0.38 / 0.56 / 0.00 / 0.19 | 28.06 / 0.00 / 0.19 / 0.00 / 0.19 |
+
+- **Seed 0's joint single (47.27) was a lucky seed.** Seeds 1 and 2 give 42.4 and 42.6 at their selected steps. Mean 44.07, still +9.2 over frozen F single (34.84, seed 0).
+- **The joint multi collapse reproduces in every seed, between steps 6000 and 7000.** Embeddings 2–5 go from 2–14 to 0–1 and embedding 1 drops by about 7 points, and dev loss picks step 7000 each time.
+- **Single beats multi in every seed and on both test sets.** At the selected steps: −14.3 test, −9.8 low-sim. At step 5000 (before the collapse): −5.4 test (every seed), −2.6 low-sim (0, −4.5, −3.4 per seed).
+
 ## Findings so far
 
 1. **Clipping changes nothing for the frozen runs.** Every clipped frozen score is within 1 point of the unclipped F run at the same step. The multi−single test gap stays at about 2 points.
@@ -173,10 +204,5 @@ For joint multi at step 5000, RRF with k = 1…5 gives 39.17, 37.85, 39.55, 39.1
   - `+hungarian_seq`: **done**. Step 4000 selected (test 33.71); step 5000 32.20; step 10000 24.48. Only step 4000 is kept.
   - `+docstop@5000` (partial; see finding 9): **done**. Step 5000 selected (test 38.42); 4000 35.97; 10000 32.02.
   - `+one_label_shuffled`: **done**. Step 7000 selected (test 38.04); 5000 41.81; 8000 32.20; 10000 28.06.
-- **Wave 3** (seeds 1 and 2 of joint multi and joint single): all four trained by 2026-12-01 06:15 (`seed: 1` / `seed: 2` in the logs; `jf_clipcheck` PASS). Scoring steps 5000, the 2 lowest dev-loss steps and 10000.
-  - Dev-loss picks: single seed 1 → 1000, 2000; single seed 2 → 3000, 2000; multi seed 1 → 7000, 6000; multi seed 2 → 7000, 6000 (same as seed 0 for multi).
-  - Results so far (test; seed 0 / seed 1 / seed 2):
-    - Joint single, step 5000: 43.50 / 42.00 / 44.44. Selected step: 47.27 (1000) / 42.37 (1000) / 42.56 (3000). Seed 1 step 2000: 41.62.
-    - Joint multi, step 5000: 38.42 / 39.74 / 35.59. Selected step 7000: 29.76 / 31.26 / pending.
-  - 2026-12-02 ~15:41: login node a-5 rebooted and killed the drivers; restarted on a-0 by `tools/jf/jf_resume_wave3.sh` (drivers with a running embedding array restart only after it ends).
+- **Wave 3** (seeds 1 and 2 of joint multi and joint single): **done** 2026-12-04 (see "Seeds"). Seeds confirmed in the logs; `jf_clipcheck` PASS. A login-node reboot on 2026-12-02 killed the drivers; they were resumed on a-0 by `tools/jf/jf_resume_wave3.sh` with no lost results.
 - A true document-encoder freeze (finding 9) is not queued; the user will decide later. Wave 4 (bidirectional) is optional.
