@@ -452,7 +452,7 @@ def _install_single_redraw():
             return batch
 
         ds = _RedrawDataset(train_loader.dataset)
-        loader = DataLoader(ds, sampler=RandomSampler(ds), batch_size=train_loader.batch_size, drop_last=True,
+        loader = DataLoader(ds, sampler=RandomSampler(ds), batch_size=train_loader.batch_size, drop_last=finetuning_multi.train_drop_last(),
                             num_workers=0, pin_memory=False, collate_fn=collate_redraw)
         return loader, eval_loader
 

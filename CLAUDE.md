@@ -166,6 +166,15 @@ The full workflow has three stages:
 6. Training loop: every `eval_freq` steps calls `evaluate()` (in-file), which reloads the model from the state dict and measures accuracy/MRR on the eval set.
 7. Saves checkpoint via `save_state_dict` (`training/inf_retriever/src/utils.py`) only when MRR improves. Checkpoint format: `{step, model (state dict), optimizer, scheduler, opt}` → `checkpoints/<run_name>/checkpoint/best_model/checkpoint.pth`.
 
+**Incomplete training batches: dropped only with more than one GPU (2026-12-11, user decision; applies to all future runs).**
+`finetuning_multi.train_drop_last()` sets `drop_last` for every *training* loader (the multi `GoldLengthGroupedBatchSampler`, the single `RandomSampler` loader, and the rebuilt loaders in `finetuning_multi_paper.py` / `finetuning_multi_nemo.py`):
+- **2+ GPUs: `drop_last=True`** (unchanged). Every rank must take the same number of steps or the FSDP collectives hang. Each rank draws its own batch of `per_gpu_batch_size`, so on 2 GPUs x 50 one step is two independent 50-question batches (possibly different gold counts k), not one 100-question batch split in two.
+- **1 GPU: `drop_last=False`**, so incomplete batches are kept as smaller batches. Multi groups batches by gold count, so `drop_last` drops each group's remainder every epoch, and a group smaller than one batch is never trained. AmbigQA at 1 GPU x 100 would lose all 98 five-gold training questions (groups 2/3/4/5 = 2630/931/299/98). The dropped remainder is re-drawn every epoch, so on 2 GPUs x 50 every question still trains, just the 5-gold ones in about half the epochs.
+- The decision reads `WORLD_SIZE` from the launcher, because `prepare_data` runs before the Accelerator initialises `torch.distributed`, so `dist_utils.get_world_size()` is still 1 there. Every run logs a `[train_loader] WORLD_SIZE=... drop_last=... batches per epoch on this process=...` line; check it.
+- **Steps per epoch therefore depend on the GPU layout** (AmbigQA, global batch 100): multi 2 GPUs 38, multi 1 GPU 41 (was 37); single 1 GPU 40 (was 39). QAMPARI is barely affected (about 0.4% of questions per epoch). Eval loaders never drop (`drop_last=False`).
+- Runs before 2026-12-11 (including the AmbigQA seed-0 sweep singles and their seeds 1, 2) used `drop_last=True` on 1 GPU too.
+- Test: `training/inf_retriever/tests/test_train_drop_last.py` (CPU). AmbigQA drivers (ladder branch, `.claude/worktrees/ladder`): `training/inf_retriever/tools/ladder/ambig_lib.sh` (`EPB` keys `multi_1gpu`, `single_1gpu`), verification runs `tools/ladder/ambig_verify_1gpu.sh`.
+
 **Supporting modules (training)**
 
 | File | Role |

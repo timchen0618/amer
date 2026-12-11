@@ -150,6 +150,19 @@ def load_data(data_path):
     return data
 
 
+def train_drop_last():
+    """drop_last for the TRAINING loaders: True only when more than one process trains (2026-12-11, user decision).
+
+    With several GPUs every rank must run the same number of steps (FSDP collectives), so incomplete batches are
+    dropped. On a single GPU there is nothing to keep in lockstep, so the incomplete batches are kept: with
+    gold-count grouping (multi) each group's remainder becomes one smaller batch, instead of being dropped every
+    epoch (at a per-GPU batch of 100 AmbigQA's 98 five-gold training questions would otherwise never be trained).
+    Steps per epoch therefore change on 1 GPU (AmbigQA, batch 100: multi 37 -> 41, single 39 -> 40).
+    Reads WORLD_SIZE from the launcher: prepare_data runs before the Accelerator initialises torch.distributed, so
+    dist_utils.get_world_size() is still 1 here. Eval loaders never drop (drop_last=False below)."""
+    return int(os.environ.get("WORLD_SIZE", "1")) > 1
+
+
 def prepare_data(opt, tokenizer):
     if opt.training_mode == 'standard_org_q':
         collator = finetuning_data.CollatorMulti(tokenizer, passage_maxlength=opt.chunk_length)
@@ -217,7 +230,7 @@ def prepare_data(opt, tokenizer):
     
     if opt.training_mode == 'multi' and hasattr(train_dataset, 'gold_counts') and train_dataset.gold_counts:
         train_batch_sampler = finetuning_data.GoldLengthGroupedBatchSampler(
-            train_dataset.gold_counts, opt.per_gpu_batch_size, drop_last=True, shuffle=True,
+            train_dataset.gold_counts, opt.per_gpu_batch_size, drop_last=train_drop_last(), shuffle=True,
             seed=opt.seed,
         )
         train_dataloader = DataLoader(
@@ -234,13 +247,15 @@ def prepare_data(opt, tokenizer):
             train_dataset,
             sampler=train_sampler,
             batch_size=opt.per_gpu_batch_size,
-            drop_last=True,
+            drop_last=train_drop_last(),
             num_workers=0,
             pin_memory=False,
             persistent_workers=False,
             collate_fn=collator,
         )
 
+    logger.warning(f"[train_loader] WORLD_SIZE={os.environ.get('WORLD_SIZE', '1')} drop_last={train_drop_last()} "
+                   f"per_gpu_batch_size={opt.per_gpu_batch_size} batches per epoch on this process={len(train_dataloader)}")
     eval_collator = finetuning_data.CollatorDocEncMultiQuery(tokenizer, passage_maxlength=opt.chunk_length) if opt.training_mode == 'multi' else collator
     if opt.training_mode == 'multi' and hasattr(eval_dataset, 'gold_counts') and eval_dataset.gold_counts:
         eval_batch_sampler = finetuning_data.GoldLengthGroupedBatchSampler(

@@ -86,7 +86,7 @@ def _install_one_label_shuffled():
             loader = DataLoader(ds, batch_sampler=train_loader.batch_sampler, num_workers=0, pin_memory=False,
                                 collate_fn=collate_pair)
         else:
-            loader = DataLoader(ds, sampler=RandomSampler(ds), batch_size=train_loader.batch_size, drop_last=True,
+            loader = DataLoader(ds, sampler=RandomSampler(ds), batch_size=train_loader.batch_size, drop_last=finetuning_multi.train_drop_last(),
                                 num_workers=0, pin_memory=False, collate_fn=collate_pair)
         return loader, eval_loader
 
