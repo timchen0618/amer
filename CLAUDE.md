@@ -49,7 +49,7 @@ python gen_ret_and_eval.py \
 bash scripts/run_retrieval.sh
 
 # Evaluate saved retrieval results
-python eval.py --data_path amer_data/eval_data/qampari.jsonl \
+python eval.py --data_path data/amer_data/eval_data/qampari.jsonl \
     --input-file <retrieval_output> --topk 100 50 10
 ```
 
@@ -84,7 +84,7 @@ Training data is pre-computed HuggingFace datasets on disk containing: `input_id
 
 Pipeline: raw JSONL questions → tokenize → embed corpus with external retriever (inf-retriever-v1) → store as tensors → `DataHandler` loads via `datasets.load_from_disk()`.
 
-### Training Modes (controlled by `--mode` and `--schedule_sampling`)
+### Training Modes (`MODE` in `scripts/single_run.sh`; `train.py` takes `--schedule_sampling`)
 
 - `single` — one embedding per query (standard retriever fine-tuning)
 - `multi_scheduled_sampling` — curriculum: starts single-token, gradually increases `max_new_tokens`
@@ -107,17 +107,17 @@ Pipeline: raw JSONL questions → tokenize → embed corpus with external retrie
 
 - `--loss_function`: `Contrastive`, `Hungarian_Contrastive`, `MSE`, `Hungarian_MSE`
 - `--temperature`: InfoNCE temperature (default 0.05)
-- `--max_new_tokens`: number of embeddings to generate per query
+- `--max_new_tokens` (in `gen_ret_and_eval.py`): number of embeddings to generate per query
 - `--full_finetuning`: full FT instead of LoRA (default is LoRA)
-- `--normalize`: L2-normalize embeddings
-- `--tie_weights`: tie input/output projection weights
+- `--normalize_embeddings`: L2-normalize embeddings
+- `--weight_tying`: tie input/output projection weights
 - `--log_with`: `wandb` or `trackio`
 
 ## Data
 
 - Training datasets: `training_datasets/<model>/<dataset>/<retriever>/`
-- Eval data: `amer_data/eval_data/` (JSONL with questions + ground truth)
-- Corpus: TSV with columns `id`, `text`, `title` (built from `chunked_wikipedia/`)
+- Eval data: `data/amer_data/eval_data/` (JSONL with questions + ground truth)
+- Corpus: TSV with columns `id`, `text`, `title`
 - Corpus embeddings: sharded numpy arrays in `output_embeddings/`
 
 ## Data Creation — Filtered Training Data
@@ -157,6 +157,7 @@ The full workflow has three stages:
    - `training_mode=standard_org_q` → `EmbeddingModelDocEncNoProjSingleQuery` (single embedding per query, `ContrastiveLoss`)
    - `training_mode=multi` → `EmbeddingModelDocEncNoProj` (autoregressive multi-embedding, `HungarianMaskedContrastiveLoss` by default)
    Both classes live in `training/inf_retriever/src/inbatch.py` and load the INF-Retriever base weights via `transformers.AutoModel`.
+   With `--freeze_doc_encoder`, `EmbeddingModelFrozenDocEncSingleQuery` / `EmbeddingModelFrozenDocEnc` are used instead.
 3. Builds optimizer (AdamW) and LR scheduler (linear warmup) via `set_optim` in `training/inf_retriever/src/utils.py`.
 4. Loads training/eval data via `prepare_data()`:
    - Reads JSONL with `Dataset` or `SampleDataset` (`training/inf_retriever/src/finetuning_data.py`).
@@ -164,15 +165,15 @@ The full workflow has three stages:
    - Tokenizes and left-pads queries with `CollatorMulti` or `CollatorDocEncMultiQuery`.
 5. Wraps everything with `Accelerator` (bf16, W&B logging under project `amer`).
 6. Training loop: every `eval_freq` steps calls `evaluate()` (in-file), which reloads the model from the state dict and measures accuracy/MRR on the eval set.
-7. Saves checkpoint via `save_state_dict` (`training/inf_retriever/src/utils.py`) only when MRR improves. Checkpoint format: `{step, model (state dict), optimizer, scheduler, opt}` → `checkpoints/<run_name>/checkpoint/best_model/checkpoint.pth`.
+7. Saves checkpoints via `save_state_dict` (`training/inf_retriever/src/utils.py`). `best_model/` is written when the `--select_metric` score (default MRR) improves, unless `--no_save_best_model`; `--save_every_eval` and `--save_at_steps` also write `step-<N>/`. Checkpoint format: `{step, model (state dict), optimizer, scheduler, opt}` → `checkpoints/<run_name>/checkpoint/{best_model,step-<N>}/checkpoint.pth`.
 
 **Incomplete training batches: dropped only with more than one GPU (2026-12-11, user decision; applies to all future runs).**
 `finetuning_multi.train_drop_last()` sets `drop_last` for every *training* loader (the multi `GoldLengthGroupedBatchSampler`, the single `RandomSampler` loader, and the rebuilt loaders in `finetuning_multi_paper.py` / `finetuning_multi_nemo.py`):
-- **2+ GPUs: `drop_last=True`** (unchanged). Every rank must take the same number of steps or the FSDP collectives hang. Each rank draws its own batch of `per_gpu_batch_size`, so on 2 GPUs x 50 one step is two independent 50-question batches (possibly different gold counts k), not one 100-question batch split in two.
+- **2+ GPUs: `drop_last=True`.** Every rank must take the same number of steps or the FSDP collectives hang. Each rank draws its own batch of `per_gpu_batch_size`, so on 2 GPUs x 50 one step is two independent 50-question batches (possibly different gold counts k), not one 100-question batch split in two.
 - **1 GPU: `drop_last=False`**, so incomplete batches are kept as smaller batches. Multi groups batches by gold count, so `drop_last` drops each group's remainder every epoch, and a group smaller than one batch is never trained. AmbigQA at 1 GPU x 100 would lose all 98 five-gold training questions (groups 2/3/4/5 = 2630/931/299/98). The dropped remainder is re-drawn every epoch, so on 2 GPUs x 50 every question still trains, just the 5-gold ones in about half the epochs.
 - The decision reads `WORLD_SIZE` from the launcher, because `prepare_data` runs before the Accelerator initialises `torch.distributed`, so `dist_utils.get_world_size()` is still 1 there. Every run logs a `[train_loader] WORLD_SIZE=... drop_last=... batches per epoch on this process=...` line; check it.
-- **Steps per epoch therefore depend on the GPU layout** (AmbigQA, global batch 100): multi 2 GPUs 38, multi 1 GPU 41 (was 37); single 1 GPU 40 (was 39). QAMPARI is barely affected (about 0.4% of questions per epoch). Eval loaders never drop (`drop_last=False`).
-- Runs before 2026-12-11 (including the AmbigQA seed-0 sweep singles and their seeds 1, 2) used `drop_last=True` on 1 GPU too.
+- **Steps per epoch therefore depend on the GPU layout** (AmbigQA, global batch 100): multi 2 GPUs 38, multi 1 GPU 41; single 1 GPU 40. QAMPARI is barely affected (about 0.4% of questions per epoch). Eval loaders never drop (`drop_last=False`).
+- Runs before 2026-12-11 (including the AmbigQA seed-0 sweep singles and their seeds 1, 2) used `drop_last=True` on 1 GPU too (37 steps per epoch for multi, 39 for single).
 - Test: `training/inf_retriever/tests/test_train_drop_last.py` (CPU). AmbigQA drivers (ladder branch, `.claude/worktrees/ladder`): `training/inf_retriever/tools/ladder/ambig_lib.sh` (`EPB` keys `multi_1gpu`, `single_1gpu`), verification runs `tools/ladder/ambig_verify_1gpu.sh`.
 
 **Supporting modules (training)**
@@ -202,7 +203,7 @@ Before retrieval, every passage in the corpus must be embedded and saved as shar
 **What `gen_embed_new.py` does, step by step**
 
 1. Detects whether `--model_name_or_path` is a fine-tuned checkpoint (contains `checkpoint.pth`) or a HuggingFace model.
-   - Fine-tuned: loads via `load_retriever` (`src/inference_utils.py`), which reads `opt.training_mode` from the checkpoint to pick the correct model class, then extracts the underlying encoder (`model.encoder` for multi, `model` for standard).
+   - Fine-tuned: loads via `load_retriever` (`src/inference_utils.py`), which reads `opt.training_mode` from the checkpoint to pick the correct model class, then extracts the document encoder (`.doc_encoder` if frozen, else `.encoder`, else the model itself).
    - Otherwise: loads as `SentenceTransformer` (inf-retriever, stella, NV-Embed) or `AutoModel`.
 2. Reads its assigned shard of the TSV corpus (`--shard_id` / `--num_shards`).
 3. Embeds passages with last-token pooling + L2 normalization, in batches of `--per_gpu_batch_size`.
@@ -229,7 +230,7 @@ Before retrieval, every passage in the corpus must be embedded and saved as shar
 **What `retrieval_inf.py` does, step by step**
 
 1. Detects checkpoint type (same logic as `gen_embed_new.py`).
-   - Fine-tuned: loads via `load_retriever` (`src/inference_utils.py`); uses `embed_queries_single` (last-token pool with instruct format).
+   - Fine-tuned: loads via `load_retriever` (`src/inference_utils.py`). Single-query runs use `embed_queries_single`; multi-query runs use `embed_queries_multi`, which needs `--max_new_tokens` (k) and merges the k lists with `--agg_func`.
    - Otherwise: dispatches to `embed_queries_stella`, `embed_queries`, or `embed_queries_iterative_retrieval`.
 2. Loads the passage corpus (TSV) via `load_passages` (`src/retrieval_utils.py`) into an id→passage map.
 3. Embeds all queries into a numpy array, L2-normalized.
@@ -299,7 +300,7 @@ The `.pth` file is a dict with keys: `step`, `model` (state dict), `optimizer`, 
 - **Archive usage after the moves** (`myquota`, not re-measured by `find`): ~1.81 TB and ~16.6k of 20,000 files, i.e. ~3.4k file slots left.
 - **Deleted 2026-11-26 (not archived):** all `*olshuf*` checkpoints (8 runs: `clean_v3_n_qampari_S0_{10k_onelabel,cap10k_onelabel,cap10k_onelabel_causal_v2,cap10k_onelabel_causal_rseed1,single_10k_2step,single_10k_2step_causal_v2}_olshuf*` on /scratch and `qw3_S0_cap10k_onelabel_olshuf_v2`, `qw3_S0_single_10k_2step_1gpu_olshuf` after they had been archived; ~56G; their scores remain in the registry) and three `ladder_d_*.dead_11261017` folders (42G). Other deleted checkpoints: the `f_qampari_C_*` objective-audit runs and most J runs, deleted in earlier cleanups, so they cannot be re-evaluated.
 - **Pruned 2026-11-26 (A2a AmbigQA frozen-INF, user-approved):** in `checkpoints/ambigqa/lambig_multi_s{0,1,2}` only the registry-selected step is kept (`step-1500`, `step-1800`, `step-1200`); the other step of each (`step-1200`, `step-600`, `step-1500`; 3 x 6.7G) was deleted. The three `lambig_single_s*` runs already held only their selected step.
-- **Not moved:** `clean_v3_n_qampari_qw3_S0_10k_onelabel_ioproj` (possibly still running) stays on `/scratch`. Everything else under `checkpoints/` stays on `/scratch`. Repro eval outputs (`paper_repro_data/eval`, `logs`, `training_datasets`) stay on `/scratch`.
+- **Not moved:** `clean_v3_n_qampari_qw3_S0_10k_onelabel_ioproj` (finished) stays on `/scratch`. Everything else under `checkpoints/` stays on `/scratch`. Repro eval outputs (`paper_repro_data/eval`, `logs`, `training_datasets`) stay on `/scratch`.
 - **Marker:** `paper_repro_data/results/MOVED_TO_ARCHIVE.txt` records the repro move. Run directories keep their original layout, so only the root changes.
 - **`latest` symlinks** inside moved runs are repo-relative (`checkpoints/qampari/<run>/checkpoint/step-N`), so they dangle on `/archive`. Use the explicit `step-N` directory.
 - **The AMER Run Registry artifact** (claude.ai) has "Checkpoint path" and "Saved steps" columns; they were scanned on 2026-11-26 and should be re-scanned after any move. Re-scan with `training/inf_retriever/tools/all_runs/add_checkpoint_columns.py` (reads the pristine page `registry_pristine_2026-11-22.html` beside it, not the live artifact; usage in its docstring; also writes the list of on-disk runs missing from the registry). **`tools/all_runs/build_registry.py` + `template.html` regenerate the artifact without these columns**, so run the checkpoint-column script again after any rebuild.
