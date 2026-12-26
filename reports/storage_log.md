@@ -146,3 +146,7 @@ Resume files of two RL runs (114.0 GB, outside this repository): the `model_worl
 
 - **C1 (57.0 GB):** `rl_hc_runs/tb_grpo_qwen3.5-4b-inflight3_2gpu_23554006/kept/checkpoints/global_step_100/actor`.
 - **Q4 (57.0 GB):** `rl_hc_runs/bcp_grpo_qwen3.5-4b_2gpu_21661051/checkpoints/global_step_100/actor`.
+
+Then 8.6 GB released without deleting content (outside this repository), chosen by the user (part of K3 in the report):
+
+- **Empty space in two environment images:** `projects/precomp/env/precomp.ext3` (5.84 to 1.15 GB) and `/scratch/hc3337/envs/nemotron.ext3` (16.26 to 12.30 GB). Same paths, contents and capacity: every block in use was compared, both environments start, and installing a package plus writing a 3 GB file worked on a shrunken copy of `precomp.ext3`. New packages take real space as they are added. Copy these files with `cp --sparse=always` or `rsync --sparse`; other copies can store the empty space again. To shrink another image, run `shrink.sh IMAGE`, then `swap.sh IMAGE`, from `/scratch/hc3337/tmp/storage_del_2026-12-25/shrink` on a compute node, only while no job uses the image; `swap.sh` keeps the old image as `IMAGE.old` until you delete it. Not done yet, by the user's choice: `nli.ext3`, `div.ext3`, `rl_hc.ext3`.
