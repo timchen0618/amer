@@ -182,6 +182,8 @@ Paper (old index, RR, single → AMER, all / low-sim; Fig. 5 cosine): 1B 6.53/1.
 
 ## Figures
 
+Figure 4 with all four systems (Single, query expansion, re-ranking, AMER): `fig4_baselines_{rr,rrf}.{png,pdf}`, see the last section.
+
 3-seed versions (mean ± sd error bars): `fig_performance_3seed.{png,pdf}`, `fig_output_similarity_3seed.{png,pdf}` (scripts `plot_seed_perf.py`, `plot_seed_div.py`). `figures/` holds the seed-0 originals.
 
 Full 25.86M index, RRF. AmbigQA AMER uses multiplier 1 (the paper's AmbigQA setting); QAMPARI AMER uses multiplier 10. Scripts: `scripts/paper_repro/fig_stats.py`, `plot_figs.py`; PDFs alongside the PNGs in `figures/`.
@@ -287,3 +289,104 @@ Old index, RR, vs paper 3-seed means (all/low-sim, single → AMER): 1B paper 58
 
 - Qwen old index p: RR +0.44 (p .23), RRF +1.51 (p <.001). Paper old RR 6.40/2.44 → 8.41/6.59.
 - QAMPARI summary (3 seeds): full-index RRF AMER > single for 1B (+3.5) and Qwen (+3.6), p<.001; not 3B (+0.2, p .41) or 8B (+1.3, p .055). Old index RR gains: ours 1B +0.1, 3B +0.8, Qwen +0.4, 8B −0.3 vs paper +1.9, +2.0, +2.0, +0.2.
+
+## Figure 4 baselines: query expansion and re-ranking (2026-12-30)
+
+The two baselines of the paper's Figure 4 that were missing, on the 24 Single runs (4 LMs × 2 datasets × 3 seeds). Full 25.86M index, MRecall@100, mean ± sd over seeds.
+
+- **Query expansion:** the submission's GPT keywords are added to the question; Single embeds it as one vector and does one search. Nothing is tuned.
+- **Re-ranking:** MMR over Single's top 500. "Code" uses score / the question's top score as relevance, as the submitted code does. "Paper formula" uses the plain cosine. λ ∈ {0.5, 0.75, 0.9} is picked per LM × dataset on the 10% of training questions that training held out (498 AmbigQA, 3,192 QAMPARI), never on test.
+
+### Answer
+
+- **Re-ranking reproduces: no gain.** Whole-set changes are −0.38 to +0.08 points with the code's version. On the tuning questions, "no re-ranking" is best or tied for 5 of the 8 LM × dataset pairs.
+- **Query expansion reproduces on the whole sets.** It helps on AmbigQA for 1B (+2.4) and Qwen (+2.0), is unclear for 3B (+0.7) and 8B (−0.9), and hurts on QAMPARI for 3B (−3.7) and 8B (−3.5).
+- **It does not reproduce on QAMPARI low-sim.** The paper has about no change (+1.02% on average); ours drops 21.92%, mostly 8B (18.83 → 12.80) and 3B (9.60 → 6.59). 177 questions, so 1 question = 0.56 points.
+- **AMER vs the baselines:** AMER RRF is the highest bar in all 16 groups. AMER RR (the paper's merge) beats query expansion in all 16, but is below Single and re-ranking on QAMPARI whole set for 3B and 8B.
+
+![Figure 4, AMER merged by round robin](fig4_baselines_rr.png)
+
+![Figure 4, AMER merged by RRF](fig4_baselines_rrf.png)
+
+### Numbers
+
+**Whole set**
+
+| | Single | Query expansion | Re-ranking (code) | Re-ranking (paper formula) | AMER RR | AMER RRF |
+|---|---|---|---|---|---|---|
+| AmbigQA Llama-1B | 60.22 ± 0.21 | 62.60 ± 0.61 | 59.98 ± 0.32 | 59.73 ± 0.32 | 64.09 ± 0.37 | 64.13 ± 0.30 |
+| AmbigQA Llama-3B | 65.82 ± 0.50 | 66.55 ± 0.78 | 65.90 ± 0.32 | 65.82 ± 0.48 | 67.88 ± 0.67 | 67.67 ± 0.19 |
+| AmbigQA Qwen3-4B | 63.36 ± 0.63 | 65.34 ± 0.62 | 63.16 ± 0.67 | 62.60 ± 0.49 | 65.74 ± 0.62 | 65.74 ± 0.48 |
+| AmbigQA Llama-8B | 66.14 ± 1.71 | 65.25 ± 2.15 | 66.14 ± 1.82 | 65.30 ± 2.07 | 69.37 ± 0.55 | 69.69 ± 0.30 |
+| QAMPARI Llama-1B | 13.94 ± 1.00 | 13.49 ± 0.54 | 13.68 ± 0.89 | 13.25 ± 0.66 | 16.13 ± 1.57 | 17.45 ± 1.07 |
+| QAMPARI Llama-3B | 19.08 ± 0.40 | 15.38 ± 0.85 | 18.77 ± 0.39 | 17.45 ± 0.28 | 18.39 ± 0.79 | 19.27 ± 0.61 |
+| QAMPARI Qwen3-4B | 14.31 ± 0.38 | 14.06 ± 1.22 | 13.94 ± 0.38 | 13.56 ± 0.75 | 15.94 ± 0.87 | 17.89 ± 0.65 |
+| QAMPARI Llama-8B | 24.04 ± 1.46 | 20.53 ± 0.68 | 24.04 ± 1.41 | 23.54 ± 1.80 | 23.23 ± 0.66 | 25.36 ± 0.39 |
+
+**Low-similarity set**
+
+| | Single | Query expansion | Re-ranking (code) | Re-ranking (paper formula) | AMER RR | AMER RRF |
+|---|---|---|---|---|---|---|
+| AmbigQA Llama-1B | 47.88 ± 1.37 | 49.09 ± 1.31 | 47.64 ± 1.46 | 48.00 ± 1.67 | 51.76 ± 0.55 | 51.88 ± 1.37 |
+| AmbigQA Llama-3B | 50.30 ± 0.56 | 52.24 ± 0.92 | 51.03 ± 1.47 | 51.27 ± 1.09 | 53.94 ± 1.47 | 53.33 ± 0.55 |
+| AmbigQA Qwen3-4B | 50.06 ± 1.38 | 50.67 ± 2.13 | 49.33 ± 0.92 | 49.58 ± 0.76 | 52.61 ± 1.11 | 51.76 ± 0.55 |
+| AmbigQA Llama-8B | 50.91 ± 2.55 | 50.55 ± 3.47 | 51.27 ± 2.74 | 51.03 ± 2.58 | 55.63 ± 0.63 | 56.24 ± 1.05 |
+| QAMPARI Llama-1B | 3.76 ± 0.32 | 3.39 ± 0.57 | 3.57 ± 0.65 | 3.20 ± 0.65 | 11.49 ± 1.18 | 11.68 ± 1.30 |
+| QAMPARI Llama-3B | 9.60 ± 1.49 | 6.59 ± 1.63 | 9.41 ± 1.82 | 8.85 ± 0.86 | 12.99 ± 0.57 | 12.24 ± 1.42 |
+| QAMPARI Qwen3-4B | 5.27 ± 0.33 | 4.52 ± 0.98 | 4.90 ± 0.65 | 5.27 ± 0.86 | 10.17 ± 1.13 | 10.17 ± 1.13 |
+| QAMPARI Llama-8B | 18.83 ± 1.73 | 12.80 ± 0.32 | 18.64 ± 1.70 | 18.64 ± 2.04 | 19.96 ± 2.14 | 20.15 ± 1.73 |
+
+**Gain over Single, whole set, in points** (95% interval from a paired bootstrap on per-question scores averaged over seeds; not corrected for multiple comparisons)
+
+| | Query expansion | Re-ranking (code) | Re-ranking (paper formula) | AMER RR | AMER RRF |
+|---|---|---|---|---|---|
+| AmbigQA Llama-1B | +2.38 [+0.36, +4.43] | -0.24 [-0.52, +0.00] | -0.48 [-1.13, +0.20] | +3.87 [+2.66, +5.08] | +3.91 [+2.74, +5.16] |
+| AmbigQA Llama-3B | +0.73 [-0.77, +2.26] | +0.08 [-0.44, +0.60] | +0.00 [-0.56, +0.56] | +2.06 [+0.89, +3.26] | +1.85 [+0.64, +3.06] |
+| AmbigQA Qwen3-4B | +1.98 [+0.24, +3.71] | -0.20 [-0.52, +0.12] | -0.77 [-1.29, -0.24] | +2.38 [+1.17, +3.67] | +2.38 [+1.13, +3.67] |
+| AmbigQA Llama-8B | -0.89 [-2.34, +0.52] | +0.00 [-0.28, +0.28] | -0.85 [-1.37, -0.32] | +3.22 [+1.93, +4.51] | +3.55 [+2.26, +4.84] |
+| QAMPARI Llama-1B | -0.44 [-2.07, +1.19] | -0.25 [-0.50, -0.06] | -0.69 [-1.32, -0.06] | +2.20 [+0.25, +4.14] | +3.52 [+1.76, +5.27] |
+| QAMPARI Llama-3B | -3.70 [-5.40, -2.01] | -0.31 [-0.82, +0.13] | -1.63 [-2.64, -0.69] | -0.69 [-2.51, +1.13] | +0.19 [-1.44, +1.88] |
+| QAMPARI Qwen3-4B | -0.25 [-1.88, +1.51] | -0.38 [-0.82, +0.00] | -0.75 [-1.44, -0.13] | +1.63 [-0.06, +3.39] | +3.58 [+1.88, +5.34] |
+| QAMPARI Llama-8B | -3.52 [-5.27, -1.82] | -0.00 [-0.44, +0.38] | -0.50 [-1.19, +0.13] | -0.82 [-2.45, +0.82] | +1.32 [-0.31, +2.95] |
+
+**Average relative gain over Single, ours vs the paper's Table 2** (mean over LMs; the paper used the old 21M index, so compare gains, not scores)
+
+| | Query expansion, ours | paper | Re-ranking (code), ours | paper | AMER RR, ours | AMER RRF, ours | paper (RR) |
+|---|---|---|---|---|---|---|---|
+| AmbigQA, whole set | +1.70% | +2.98% | −0.15% | +0.09% | +4.54% | +4.61% | +4.18% |
+| AmbigQA, low-sim | +1.72% | +4.80% | +0.05% | +0.52% | +7.42% | +7.06% | +4.97% |
+| QAMPARI, whole set | −9.75% | −8.56% | −1.52% | −1.82% | +5.03% | +14.17% | +21.35% |
+| QAMPARI, low-sim | −21.92% | +1.02% | −3.78% | +0.00% | +84.87% | +84.42% | +144.74% |
+
+**MMR on the tuning questions (whole set), the only scores used to pick λ**
+
+| | No re-ranking | code λ .5 | code λ .75 | code λ .9 | formula λ .5 | formula λ .75 | formula λ .9 | Picked (code / formula) |
+|---|---|---|---|---|---|---|---|---|
+| AmbigQA Llama-1B | 68.94 | 68.07 | 68.74 | 68.88 | 59.10 | 67.54 | 68.54 | 0.9 / 0.9 |
+| AmbigQA Llama-3B | 72.22 | 72.22 | 72.42 | 72.22 | 62.25 | 71.42 | 72.36 | 0.75 / 0.9 |
+| AmbigQA Qwen3-4B | 70.95 | 69.08 | 70.68 | 70.95 | 59.24 | 68.74 | 70.75 | 0.9 / 0.9 |
+| AmbigQA Llama-8B | 73.56 | 72.29 | 73.36 | 73.49 | 62.32 | 71.35 | 73.29 | 0.9 / 0.9 |
+| QAMPARI Llama-1B | 30.59 | 28.14 | 30.17 | 30.67 | 15.22 | 28.00 | 30.16 | 0.9 / 0.9 |
+| QAMPARI Llama-3B | 37.80 | 34.84 | 37.41 | 37.68 | 19.52 | 34.48 | 37.35 | 0.9 / 0.9 |
+| QAMPARI Qwen3-4B | 34.32 | 32.05 | 34.13 | 34.50 | 19.61 | 31.77 | 34.09 | 0.9 / 0.9 |
+| QAMPARI Llama-8B | 51.81 | 49.62 | 51.61 | 51.76 | 37.14 | 49.23 | 51.34 | 0.9 / 0.9 |
+
+Test scores at every λ are in `fig4_baselines.json`.
+
+### Checks
+
+- The fast MMR gives the same 500-passage order as the original `Reranker.rerank` in 72 of 72 comparisons (24 questions × 3 λ). The original's MMR logic is identical in the submitted code (`../amer/`).
+- λ = 1 gives exactly Single's per-question scores on all 24 runs.
+- All 24 checkpoints reproduce the saved Single question vectors (minimum cosine 1.000000).
+- No tuning question is in either test set.
+
+### Limits
+
+- The paper names GPT-4.1-mini for the keywords; the code calls a stored OpenAI prompt, so the model cannot be confirmed.
+- QAMPARI tuning questions have one gold passage per answer; the test questions have several.
+- The paper's exact λ values are not recorded in its code.
+
+### Files
+
+- Scripts (branch `paper-repro`, `scripts/paper_repro/`): `baseline_data.py`, `mmr_rerank.py`, `test_mmr_rerank.py`, `plot_fig4_baselines.py`, `baseline_{mmr,embed_search,score}.sbatch`; `score.py` now also scores the tuning questions.
+- Outputs: `paper_repro_data/eval/<lm>/<ds>/baselines/`; job ids in `paper_repro_data/logs/jobs_baselines.txt`.
