@@ -20,10 +20,15 @@ CFG = {
                          gold=f'{R}/data/ambiguous/qampari_embeddings_data/ambignq+nqopen-all_multi_answer_evidence_dev_2_to_5_ctxs.jsonl',
                          low=f'{R}/data/ambiguous/qampari_embeddings_data/large_distance_indices_inf.txt', gold_id=False),
 }
+# Questions for picking the MMR lambda: the 10% of the training set held out by training (baseline_data.py). No low-sim subset.
+for _d, _g in (('qampari', True), ('ambiguous_qe', False)):
+    _p = f'{R}/paper_repro_data/raw_data/baseline_questions/{_d}_dev'
+    CFG[f'{_d}_dev'] = dict(q=f'{_p}_questions.jsonl', gold=f'{_p}_gold.jsonl', low=None, gold_id=_g)
+AGGS = os.environ.get('AGGS', 'rr,rrf').split(',')  # 'rr' is enough for one list per question (both give the same list)
 ds, out_json, pkls = sys.argv[1], sys.argv[2], sys.argv[3:]
 c = CFG[ds]
 questions = [json.loads(l) for l in open(c['q'])]
-low = [int(l) for l in open(c['low']) if l.strip()]
+low = [int(l) for l in open(c['low']) if l.strip()] if c['low'] else None
 nq = len(questions)
 
 def rr(lists, k=100):
@@ -47,6 +52,7 @@ for p in pkls:
         n = len(ids) // nq; assert n * nq == len(ids), (run, len(ids), nq)
         per_q = [ids[i * n:(i + 1) * n] for i in range(nq)]
         for agg, f in (('rr', rr), ('rrf', rrf)):
+            if agg not in AGGS: continue
             ranked[(os.path.basename(p), run, agg)] = [f(l) for l in per_q]
 need = set(d for v in ranked.values() for l in v for d in l)
 text = {}
@@ -62,6 +68,7 @@ for key, lists in sorted(ranked.items()):
     m = {}
     for k in (100, 10):
         for sub, idx in (('all', None), ('lowsim', low)):
+            if sub == 'lowsim' and low is None: continue
             o = eval_retrieve_docs(tmp, c['gold'], has_gold_id=c['gold_id'], topk=k, selected_indices=idx)
             m[f'mrecall@{k}_{sub}'] = float(o[0]); m[f'recall@{k}_{sub}'] = float(o[1])
             if k == 100 and sub == 'all': m['per_q_mrecall@100'] = [int(x) for x in o[-2]]
